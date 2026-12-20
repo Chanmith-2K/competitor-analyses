@@ -1,0 +1,6 @@
+﻿ID,Competitor,Evidence type,Date / scope,Title,Observation,Source URL
+T01,Tropical Seeds,Owned portfolio,Current owned page,Seed suppliers and crop range,"Takii, Vilmorin සහ Agrico sourcing references crop pages වලින් පෙන්වයි.",https://tropicalseedscorp.com/products
+T02,Tropical Seeds,Owned product creative,Current crop page,Terracotta F1 / New Kuroda OP / Akira F1,Carrot varieties එකම page එකේ selectable alternatives විදිහට ඉදිරිපත් කරනවා. Agronomic figures තිබුණොත් ඒවා company claims මිස independent performance evidence නොවේ.,https://tropicalseedscorp.com/products/carrot
+T03,Tropical Seeds,Sales terms,Effective Sep 2026,Multiple order routes,Current entity name සහ online/direct/field order entry points terms වල දක්වනවා.,https://tropicalseedscorp.com/terms-conditions.php
+T04,Tropical Seeds,Dated company story,19 Sep 2025,Verdesian collaboration,Field-trial story එක plant nutrition ගැනයි. Company content pattern එකට context එකක් විතරයි; seed ad එකක් ලෙස ගණන් කරලා නැහැ.,https://tropicalseedscorp.com/news/7
+T05,Tropical Seeds,Company identity,Current company history,Tropical Seeds Corporation / OPEX linkage,Company history එක business relationship එක විස්තර කරනවා. Legacy names current legal entity එකට auto-merge කරලා නැහැ.,https://tropicalseedscorp.com/about-us
