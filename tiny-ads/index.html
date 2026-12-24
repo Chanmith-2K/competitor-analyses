@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tiny ads — Meta Ads Setup & Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --meta-blue: #1877F2;
+      --meta-blue-dark: #0D5FD6;
+      --ig-magenta: #E1306C;
+      --ig-coral: #F56040;
+      --ink: #0F172A;
+      --muted: #475569;
+      --surface: #F8FAFC;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sinhala {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+    }
+    .brand-gradient {
+      background: linear-gradient(100deg, #1877F2 0%, #E1306C 62%, #F56040 100%);
+    }
+    .brand-text-gradient {
+      background: linear-gradient(100deg, #1877F2 0%, #E1306C 65%, #F56040 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(600px circle at 12% 18%, rgba(24, 119, 242, 0.09), transparent 58%),
+        radial-gradient(560px circle at 88% 12%, rgba(225, 48, 108, 0.09), transparent 56%),
+        radial-gradient(480px circle at 50% 95%, rgba(245, 96, 64, 0.05), transparent 60%);
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(.22,.61,.36,1), box-shadow 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -18px rgba(15, 23, 42, 0.16);
+    }
+    .filter-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-item.open .faq-body {
+      max-height: 320px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+    }
+    .img-frame img {
+      transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
+    }
+    .card-hover:hover .img-frame img {
+      transform: scale(1.035);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/75">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center shrink-0" aria-label="tiny ads home">
+        <img src="assets/01-25db2dfde6.png" alt="tiny ads logo" class="h-8 sm:h-9 w-auto object-contain" />
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#work" class="hover:text-slate-950 transition">Work Samples</a>
+        <a href="#videos" class="hover:text-slate-950 transition">Video Ads</a>
+        <a href="#results" class="hover:text-slate-950 transition">Ad Results</a>
+        <a href="#compare" class="hover:text-slate-950 transition">Why tiny ads</a>
+        <a href="#process" class="hover:text-slate-950 transition">Process</a>
+        <a href="#faq" class="hover:text-slate-950 transition">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button id="openBriefBtn" class="brand-gradient text-white text-sm font-semibold px-4 sm:px-5 py-2 rounded-full shadow-sm hover:opacity-95 transition whitespace-nowrap">
+          Start a Campaign
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#work" class="block py-2 hover:text-blue-600">Work Samples</a>
+      <a href="#videos" class="block py-2 hover:text-blue-600">Video Ads</a>
+      <a href="#results" class="block py-2 hover:text-blue-600">Ad Results</a>
+      <a href="#compare" class="block py-2 hover:text-blue-600">Why tiny ads</a>
+      <a href="#process" class="block py-2 hover:text-blue-600">Process</a>
+      <a href="#faq" class="block py-2 hover:text-blue-600">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-glow border-b border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-22">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-700 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Facebook & Instagram Ads Only · One-Time Setup
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-950 leading-[1.09]">
+            Stop hitting Boost. Run <span class="brand-text-gradient">ads that convert.</span>
+          </h1>
+
+          <p class="sinhala mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            මාසිකව ලොකු agency fees ගෙවන්නේ නැතුව, ඔබේ ව්‍යාපාරයට ගැළපෙන <span class="font-semibold text-slate-900">ad creative, high-converting copywriting සහ complete Meta Ads campaign setup</span> එක එකවරම නිවැරදිව හදාගන්න. පහළ තියෙන අපේ real work samples සහ campaign results බලන්න.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#work" class="inline-flex items-center gap-2 bg-slate-950 text-white text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full hover:bg-slate-800 transition shadow-sm">
+              View Work Samples
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <button id="heroBriefBtn" class="inline-flex items-center gap-2 bg-white text-slate-900 border border-slate-300 text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full hover:border-slate-400 hover:bg-slate-50 transition">
+              Send Project Brief
+              <svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">LKR 22</div>
+              <div class="text-xs text-slate-500 mt-0.5">Lowest verified cost / msg</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">13+</div>
+              <div class="text-xs text-slate-500 mt-0.5">Posters + 4 video ads</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">SL & AU</div>
+              <div class="text-xs text-slate-500 mt-0.5">Local & Melbourne clients</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">0%</div>
+              <div class="text-xs text-slate-500 mt-0.5">Monthly retainer lock-in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Samples Portfolio -->
+    <section id="work" class="py-16 sm:py-22 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-9">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Portfolio · අපේ නිර්මාණ</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">Selected Work Samples</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-600 mt-2">
+              Click any sample to inspect full details, client market & creative strategy.
+            </p>
+          </div>
+          <!-- Category Filter Tabs -->
+          <div id="filterBar" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">All</button>
+            <button data-filter="food" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Food & Hospitality</button>
+            <button data-filter="education" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Education</button>
+            <button data-filter="agri" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Agri & Retail</button>
+            <button data-filter="brand" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Product & Brand</button>
+          </div>
+        </div>
+
+        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Video Reels & Motion Ads -->
+    <section id="videos" class="py-16 sm:py-22 bg-slate-950 text-white border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">Video Portfolio · Reels & Motion Ads</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Video Ads That Stop the Scroll</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
+              අපි නිර්මාණය කළ Meta Reels, Motion Ads සහ Promo Videos වල playable previews පහළින් බලන්න. ඕනෑම video card එකක් click කරලා sound එක්ක play කරන්න.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-300 bg-pink-500/15 border border-pink-400/30 px-3 py-1.5 rounded-full self-start md:self-auto">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            4 Playable Previews
+          </span>
+        </div>
+
+        <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <p class="text-xs text-slate-400 mt-6 text-center">
+          Preview clips are compressed 12-second cuts with audio for instant web loading. Full 1080p/4K masters are delivered for client Meta Ads launches.
+        </p>
+      </div>
+    </section>
+
+    <!-- Verified Meta Ads Results Section -->
+    <section id="results" class="py-16 sm:py-22 bg-slate-50 border-y border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-pink-600 mb-2">Verified Proof · සැබෑ ප්‍රතිඵල</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">Meta Ads Manager Results</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+              සැබෑ client campaigns වල Meta Ads Manager screenshots වලින් ගත් verified figures. ඕනෑම card එකක් click කරලා screenshot proof එක බලන්න.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full self-start md:self-auto">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            Screenshots Attached
+          </span>
+        </div>
+
+        <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison: Boost vs Agency vs tiny ads -->
+    <section id="compare" class="py-16 sm:py-22 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Positioning</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">Why businesses pick tiny ads</h2>
+          <p class="sinhala text-sm sm:text-base text-slate-600 mt-2">
+            Boost button එකයි, මාසික retainer agencies අතරයි තියෙන smartest middle ground එක.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200">
+                <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider text-slate-500">Feature</th>
+                <th class="py-4 px-5 text-sm font-bold text-slate-600">Boost Button</th>
+                <th class="py-4 px-5 text-sm font-bold text-slate-600">Monthly Agency</th>
+                <th class="py-4 px-5 text-sm font-extrabold text-blue-700 bg-blue-50/70">tiny ads (One-Time)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900">Pricing Model</td>
+                <td class="py-4 px-5 text-slate-600">Ad spend only (low targeting)</td>
+                <td class="py-4 px-5 text-slate-600">Heavy monthly retainer</td>
+                <td class="py-4 px-5 font-semibold text-slate-950 bg-blue-50/40">One-time flat setup fee</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900">Ad Creatives</td>
+                <td class="py-4 px-5 text-slate-600">DIY random post</td>
+                <td class="py-4 px-5 text-slate-600">Included on retainer</td>
+                <td class="py-4 px-5 font-semibold text-slate-950 bg-blue-50/40">Static / Carousel ad designs included</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900">Copywriting</td>
+                <td class="py-4 px-5 text-slate-600">No funnel structure</td>
+                <td class="py-4 px-5 text-slate-600">Usually generic</td>
+                <td class="py-4 px-5 font-semibold text-slate-950 bg-blue-50/40">Bilingual (Sinhala + English) ad copy</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900">Campaign Structure</td>
+                <td class="py-4 px-5 text-slate-600">Basic engagement boost</td>
+                <td class="py-4 px-5 text-slate-600">Full Ads Manager setup</td>
+                <td class="py-4 px-5 font-semibold text-slate-950 bg-blue-50/40">Proper Ads Manager objective & targeting</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900">Ad Budget Control</td>
+                <td class="py-4 px-5 text-slate-600">Paid to Meta</td>
+                <td class="py-4 px-5 text-slate-600">Often bundled/opaque</td>
+                <td class="py-4 px-5 font-semibold text-slate-950 bg-blue-50/40">Paid directly by you to Meta (transparent)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sinhala text-xs text-slate-500 mt-4 text-center">
+          Note: Setup fee covers campaign setup, creative design & copywriting only. Your Meta ad spend budget is paid separately to Meta, and retargeting / ongoing management are not part of the base one-time setup.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3-Step Process -->
+    <section id="process" class="py-16 sm:py-22 bg-slate-950 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">How it works</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Simple 3-Step Launch</h2>
+          <p class="sinhala text-sm sm:text-base text-slate-300 mt-2">
+            පණිවිඩයකින් පටන් අරන් campaign එක live වෙනකම් සම්පූර්ණ process එක.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 font-extrabold text-sm mb-4">01</div>
+            <h3 class="text-lg font-bold mb-2">Share Your Goal</h3>
+            <p class="sinhala text-sm text-slate-300 leading-relaxed">
+              ඔබේ business type එක, target area එක, සහ ad එකෙන් අවශ්‍ය result එක (WhatsApp messages, orders, class inquiries) message එකෙන් කියන්න.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-pink-600/20 text-pink-400 font-extrabold text-sm mb-4">02</div>
+            <h3 class="text-lg font-bold mb-2">Creative, Copy & Setup</h3>
+            <p class="sinhala text-sm text-slate-300 leading-relaxed">
+              Scroll-stopping static/carousel ad creatives, persuasive Sinhala/English copy, සහ audience targeting ඔක්කොම Meta Ads Manager තුළ සකස් කරනවා.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 font-extrabold text-sm mb-4">03</div>
+            <h3 class="text-lg font-bold mb-2">Launch & Handover</h3>
+            <p class="sinhala text-sm text-slate-300 leading-relaxed">
+              ඔබේ approval එකෙන් පස්සේ ad එක live කරනවා. ඔබේ account එකේම control එක සහ spending තියෙන නිසා 100% transparent.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 sm:py-22 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">FAQ</p>
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-950">Common Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span class="sinhala">Ad budget එකත් service fee එකටම අයිතිද?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                නැහැ. Setup fee එක cover කරන්නේ campaign strategy, ad creative design, copywriting සහ Ads Manager setup එක විතරයි. Facebook/Instagram වලට යන daily ad spend එක ඔබේ card එකෙන් කෙලින්ම Meta වෙත ගෙවන්නේ — hidden charges මුකුත් නෑ.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span class="sinhala">Retargeting සහ monthly management ඇතුළත්ද?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                tiny ads කියන්නේ one-time campaign setup service එකක්. Base setup එකට ongoing monthly maintenance හෝ retargeting campaigns ඇතුළත් වෙන්නේ නෑ — ඒක නිසා තමයි ඔබට මාසික agency fee එකක් නැතුව අඩු වියදමකින් හොඳ ad එකක් launch කරගන්න පුළුවන්.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span class="sinhala">මගේ business එකට හරියන creative style එක කොහොමද තෝරන්නේ?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                උඩ තියෙන work samples වලින් ඔබට food, education, retail, agriculture, product & brand niches වල අපි කරපු විවිධ styles බලන්න පුළුවන්. ඔබේ audience එක අනුව අපි attention grab කරන hooks සහ clear WhatsApp/message CTAs එක්ක designs හදනවා.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span>Do you work with international clients (e.g., Australia)?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Yes — several portfolio pieces above were created for Melbourne-based food & hospitality brands like Thapro Flames and House of Ceylon. Campaigns can be built in English, Sinhala, or bilingual format.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <div class="rounded-3xl brand-gradient p-[1.5px] shadow-lg">
+          <div class="bg-white rounded-[22px] px-6 py-12 sm:px-12">
+            <img src="assets/01-25db2dfde6.png" alt="tiny ads" class="h-10 w-auto mx-auto mb-5" />
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">Ready to launch your next Meta Ad?</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-600 mt-3 max-w-xl mx-auto">
+              අපේ work samples බැලුවා නම්, ඔබේ business details ටික තත්පර 30කින් brief builder එකෙන් හදලා අපිට message එකක් දාන්න.
+            </p>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+              <button id="footerBriefBtn" class="brand-gradient text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-sm hover:opacity-95 transition">
+                Build My Project Brief
+              </button>
+              <a href="#work" class="bg-slate-100 text-slate-800 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full hover:bg-slate-200 transition">
+                Back to Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white tracking-tight text-sm">tiny ads</span>
+        <span>·</span>
+        <span>Productized Meta Ads Setup & Creative Studio</span>
+      </div>
+      <div>Trained under Australian Meta Lead Trainer · Google Certified · © 2026 tiny ads</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal (for Work Samples & Proof Screenshots) -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col md:flex-row">
+      <button id="lbClose" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-900 transition" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="md:w-3/5 bg-slate-950 flex items-center justify-center p-3 sm:p-5 relative min-h-[260px] max-h-[55vh] md:max-h-[90vh]">
+        <img id="lbImg" src="" alt="" class="max-w-full max-h-[50vh] md:max-h-[82vh] w-auto h-auto object-contain rounded-lg" />
+        <video id="lbVideo" controls playsinline preload="metadata" class="hidden max-w-full max-h-[50vh] md:max-h-[82vh] w-auto h-auto object-contain rounded-lg bg-black"></video>
+        <button id="lbPrev" class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center transition" aria-label="Previous">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="lbNext" class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center transition" aria-label="Next">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="md:w-2/5 p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="lbCategory" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700"></span>
+            <span id="lbMarket" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600"></span>
+          </div>
+          <h3 id="lbTitle" class="text-xl font-extrabold text-slate-950 leading-snug"></h3>
+          <p id="lbClient" class="text-sm font-medium text-pink-600 mt-1"></p>
+          <p id="lbDesc" class="sinhala text-sm text-slate-600 leading-relaxed mt-4"></p>
+
+          <div id="lbMeta" class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600"></div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <button id="lbStartBtn" class="w-full brand-gradient text-white text-sm font-semibold py-3 rounded-xl hover:opacity-95 transition">
+            Want a similar ad for my business
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brief Builder Modal -->
+  <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6 sm:p-7 max-h-[92vh] overflow-y-auto">
+      <button id="briefClose" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h3 class="text-xl font-extrabold text-slate-950">Quick Campaign Brief</h3>
+      <p class="sinhala text-sm text-slate-600 mt-1">පහළ විස්තර fill කරලා message එක copy කරලා WhatsApp / Messenger එකෙන් එවන්න.</p>
+
+      <form id="briefForm" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Business / Brand Name</label>
+          <input id="bName" type="text" placeholder="e.g., Ceylon Bites Café" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Category</label>
+            <select id="bCat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>Food & Restaurant</option>
+              <option>Education / Tuition Class</option>
+              <option>Agriculture / Product</option>
+              <option>Retail / Local Service</option>
+              <option>Gifting / E-Commerce</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Main Goal</label>
+            <select id="bGoal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>More WhatsApp / Inbox Messages</option>
+              <option>Promote a Menu / Offer</option>
+              <option>Fill a Class / Event</option>
+              <option>Hiring / Recruitment</option>
+              <option>Brand Awareness & Reach</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Language Preference</label>
+            <select id="bLang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>Sinhala + English Mix</option>
+              <option>Sinhala Only</option>
+              <option>English Only</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Location</label>
+            <input id="bLoc" type="text" placeholder="e.g., Colombo / Melbourne" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Notes / Reference Sample (Optional)</label>
+          <textarea id="bNotes" rows="2" placeholder="Any offer details or sample style you liked..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full brand-gradient text-white font-semibold text-sm py-3 rounded-xl hover:opacity-95 transition">
+          Copy Ready-to-Send Brief
+        </button>
+      </form>
+
+      <div id="briefPreviewWrap" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-emerald-800">Brief Copied! Paste in WhatsApp / Messenger:</span>
+        </div>
+        <pre id="briefPreview" class="text-xs text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-slate-950 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // Portfolio data (100% grounded in actual Desktop/Work Samples, Tabro, Serendib Petals & Google Drive files)
+    const PORTFOLIO = [
+      {
+        id: 'thapro-chopsuey',
+        title: 'Seasonal Chop Suey Deal Poster',
+        client: 'Thapro Flames',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Melbourne, AU',
+        format: '4:5 Meta Feed Ad',
+        img: 'assets/02-ed6ddf2363.jpg',
+        desc: 'Christmas & New Year promotional menu poster for a Melbourne Sri Lankan restaurant, designed to highlight the $34 deal for two with clear offer hierarchy and festive visual framing.',
+        notes: ['High-contrast festive red tabletop layout', 'Includes offer breakdown, address & holiday hours']
+      },
+      {
+        id: 'thapro-roti',
+        title: 'Godamba Roti Street-Food Ad',
+        client: 'Thapro Flames',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Melbourne, AU',
+        format: '4:5 Meta Feed Ad',
+        img: 'assets/03-a78075505a.jpg',
+        desc: 'Melbourne skyline hero composite showcasing authentic Colombo street-food Godamba Roti combo ($24.50) with Uber Eats and DoorDash delivery trust cues.',
+        notes: ['Localized Melbourne skyline visual hook', 'Dual callout for dine-in and delivery apps']
+      },
+      {
+        id: 'pizza-gallery',
+        title: 'Buy 1 Get 1 Promo Ad Creative',
+        client: 'Pizza Gallery (Welimada)',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Sri Lanka',
+        format: '4:5 Meta Feed Ad',
+        img: 'assets/04-89214abc1f.jpg',
+        desc: 'Bold red promo creative engineered to stop the scroll for a local pizzeria in Welimada, featuring steam visual accents, offer badge, and clear Dine In / Take Away / Delivery footer.',
+        notes: ['Direct-response promo hierarchy', 'High-contrast yellow CTA bar']
+      },
+      {
+        id: 'prasad-sir',
+        title: 'Grade 3–5 Tuition Conversion Poster',
+        client: 'Prasad Sir (Nena Mihira)',
+        category: 'education',
+        categoryLabel: 'Education',
+        market: 'Sri Lanka',
+        format: '4:5 WhatsApp Lead Ad',
+        img: 'assets/05-1c949da94d.jpg',
+        desc: 'Conversion-focused Sinhala tuition poster structured around one clear promise ("විෂයයන් 6ම එකම පන්තියකින්"), grade-by-grade schedule breakdown, national TV credibility, and direct WhatsApp CTA.',
+        notes: ['Authority-first educational framing', 'Strong green WhatsApp conversion footer']
+      },
+      {
+        id: 'kusal-ict',
+        title: 'O/L ICT Multi-Town Class Schedule',
+        client: 'Kusal Kasturiarachchi (A+ Academy)',
+        category: 'education',
+        categoryLabel: 'Education',
+        market: 'Sri Lanka',
+        format: '1:1 Square Feed Post',
+        img: 'assets/06-e8aad3486a.jpg',
+        desc: 'Modern studio-portrait creative organizing 5 town timetables (Keppetipola, Himbiliyagahamaditta, Bandarawela, Boralanda, Welimada) into color-coded date pills for quick parent/student scanning.',
+        notes: ['Clean dark portrait composition', 'Instant date & venue scannability']
+      },
+      {
+        id: 'mass-lava',
+        title: 'Lava F1 Green Chilli Seed Poster',
+        client: 'MASS Agriculture',
+        category: 'agri',
+        categoryLabel: 'Agri & Retail',
+        market: 'Sri Lanka',
+        format: '4:5 Product Ad',
+        img: 'assets/07-458d151d57.jpg',
+        desc: 'High-impact product poster emphasizing 90% minimum germination rate alongside real packshot and dramatic green chilli photography tailored for Sri Lankan farmers.',
+        notes: ['Bold Sinhala hook + numeric trust proof (90%)', 'Clean packshot & crop hero balance']
+      },
+      {
+        id: 'mass-yodha',
+        title: 'Yodha KEX 644 F1 Carrot Seeds',
+        client: 'MASS Agriculture',
+        category: 'agri',
+        categoryLabel: 'Agri & Retail',
+        market: 'Sri Lanka',
+        format: '4:5 Product Ad',
+        img: 'assets/08-7c1cf8b3d8.jpg',
+        desc: 'Upcountry highland morning scene product creative positioning Yodha F1 carrot seeds with fresh harvest cues and prominent Sinhala variety labeling.',
+        notes: ['Authentic upcountry agricultural backdrop', 'Strong typographic focus on product name']
+      },
+      {
+        id: 'noir-hiring',
+        title: 'Minimalist Recruitment Ad Poster',
+        client: 'Noir Restaurant & Lounge',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Sri Lanka',
+        format: '4:5 Meta Feed Ad',
+        img: 'assets/09-793f7bc7bc.jpg',
+        desc: 'Sleek editorial dark-grain hiring creative listing open hospitality roles with bold "HIRING" typography and direct application numbers.',
+        notes: ['Brand-matched dark monochrome aesthetic', 'Minimal clutter for instant role scanning']
+      },
+      {
+        id: 'hoc-kottu',
+        title: 'Chicken Koththu Organic Menu Post',
+        client: 'House of Ceylon',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Melbourne, AU',
+        format: '4:5 Organic Post',
+        img: 'assets/10-7a4c7d144a.jpg',
+        desc: 'Top-down food showcase created for House of Ceylon (Oakleigh VIC) featuring warm spice-gradient backdrop, pricing callout ($16.50), and Uber Eats / Menulog / DoorDash bar.',
+        notes: ['From Google Drive Organic Samples collection', 'Consistent branded footer template']
+      },
+      {
+        id: 'hoc-thisorthat',
+        title: 'This or That Engagement Post',
+        client: 'House of Ceylon',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Melbourne, AU',
+        format: '4:5 Engagement Post',
+        img: 'assets/11-afd3cb1312.jpg',
+        desc: 'Interactive comparison post ("Chicken Nasi vs Seafood Fried Rice") crafted to drive comments and organic page engagement for a Melbourne restaurant.',
+        notes: ['Comment-bait engagement format', 'Balanced dual-dish visual split']
+      },
+      {
+        id: 'gearup-banner',
+        title: 'Auto Care Service Display Banner',
+        client: 'Gear Up — Sunil & Sons',
+        category: 'agri',
+        categoryLabel: 'Agri & Retail',
+        market: 'Sri Lanka',
+        format: '16:9 Wide Banner',
+        img: 'assets/12-53ebc47b5c.jpg',
+        desc: 'Wide-format storefront & digital banner detailing diagnostics, engine repair, electrical, and full maintenance services alongside supported vehicle brand marks.',
+        notes: ['Clean white/red automotive layout', 'Clear service checklist & location bar']
+      },
+      {
+        id: 'serendib-rose',
+        title: 'Studio Bouquet Product Visual',
+        client: 'Serendib Petals',
+        category: 'brand',
+        categoryLabel: 'Product & Brand',
+        market: 'Sri Lanka',
+        format: '1:1 Catalog Creative',
+        img: 'assets/13-d7ece67837.jpg',
+        desc: 'Crisp isolated studio bouquet visual crafted for e-commerce pricing cards and Meta catalog ads for Serendib Petals.',
+        notes: ['Clean white background for ad & catalog use', 'Color-accurate red rose & ribbon detailing']
+      },
+      {
+        id: 'book-cover',
+        title: 'Beyond the Noise — Book Cover',
+        client: 'ඝෝෂාවෙන් ඔබ්බට',
+        category: 'brand',
+        categoryLabel: 'Product & Brand',
+        market: 'Sri Lanka',
+        format: 'Editorial Cover Design',
+        img: 'assets/14-3fb6009a3f.jpg',
+        desc: 'Conceptual double-exposure book cover blending calm awakening imagery with bilingual Sinhala & English typography for "Beyond the Noise".',
+        notes: ['Double-exposure symbolic composition', 'Optimized for both print and Meta Book Ads']
+      }
+    ];
+
+    // Verified Meta Ads Manager results strictly from Google Drive Sample Paid.pdf
+    const AD_RESULTS = [
+      {
+        id: 'res-cold',
+        campaign: 'Conversion-Cold Campaign',
+        client: 'High Performing Meta Campaign',
+        metricBig: 'LKR 22.00',
+        metricLabel: 'Cost per messaging conversation',
+        stats: [
+          ['Conversations Started', '357'],
+          ['Total Spent', 'LKR 7,854.59'],
+          ['Objective', 'Engagement / Messages']
+        ],
+        img: 'assets/15-4dbda6bd19.jpg',
+        desc: 'Meta Ads Manager verified screenshot showing 357 cold-audience messaging conversations generated at LKR 22.00 each on a lean LKR 7,854.59 budget.'
+      },
+      {
+        id: 'res-g34',
+        campaign: 'Grade 03 / Grade 04 Campaign',
+        client: 'Education Lead Funnel',
+        metricBig: '921',
+        metricLabel: 'Messaging conversations started',
+        stats: [
+          ['Cost / Conversation', 'LKR 37.36'],
+          ['Total Spent', 'LKR 34,406.27'],
+          ['Retarget Ad Set', '98 msgs @ LKR 39.89']
+        ],
+        img: 'assets/16-6bf2995a50.jpg',
+        desc: 'High-volume student enrollment campaign delivering 921 direct messaging conversations from cold parents at LKR 37.36 per message, plus 98 retargeting conversations.'
+      },
+      {
+        id: 'res-prasad',
+        campaign: 'Conversion Campaign',
+        client: 'Prasad Sir',
+        metricBig: '498',
+        metricLabel: 'Messaging conversations started',
+        stats: [
+          ['Cost / Conversation', 'LKR 31.36'],
+          ['Total Spent', 'LKR 15,619.10'],
+          ['Short-Result Eng.', '5,872 @ LKR 0.38']
+        ],
+        img: 'assets/17-0f2a50b042.jpg',
+        desc: 'Combined Meta Ads account snapshot for Prasad Sir featuring 498 conversion messages (LKR 31.36 each), 5,872 post engagements (LKR 0.38 each), and 12,208 video ThruPlays (LKR 0.25 each).'
+      },
+      {
+        id: 'res-siwilima',
+        campaign: 'ROOFING Campaign',
+        client: 'Siwilima Keppetipola',
+        metricBig: '391',
+        metricLabel: 'Roofing inquiry conversations',
+        stats: [
+          ['Cost / Conversation', 'LKR 67.62'],
+          ['Total Spent', 'LKR 26,441.29'],
+          ['Active Status', 'High Performing']
+        ],
+        img: 'assets/18-af67a752ea.jpg',
+        desc: 'High-ticket local construction & roofing lead campaign generating 391 direct customer conversations at LKR 67.62 each for Siwilima Keppetipola.'
+      },
+      {
+        id: 'res-brain',
+        campaign: 'BOOK CONVERSION',
+        client: 'Brain Vibration',
+        metricBig: '189',
+        metricLabel: 'Book inquiry conversations',
+        stats: [
+          ['Cost / Conversation', 'LKR 28.26'],
+          ['Total Spent', 'LKR 5,341.30'],
+          ['Cold Engagement', '9,427 @ LKR 0.51']
+        ],
+        img: 'assets/19-ebf28995c7.jpg',
+        desc: 'Book sales campaign for Brain Vibration driving 189 buyer conversations at LKR 28.26 each alongside 9,427 cold post engagements at LKR 0.51 per engagement.'
+      },
+      {
+        id: 'res-summary',
+        campaign: 'Engagement Campaign',
+        client: 'Verified Reach Proof',
+        metricBig: '187,495',
+        metricLabel: 'Total campaign reach',
+        stats: [
+          ['Post Engagements', '12,840'],
+          ['Page Engagements', '13,038'],
+          ['Performance Badge', 'High Performing']
+        ],
+        img: 'assets/17-0f2a50b042.jpg',
+        desc: 'Account-level campaign reach from Sample Paid.pdf demonstrating efficient cold audience reach and engagement alongside direct messaging conversion funnels.'
+      }
+    ];
+
+
+    // Playable Video Reels & Motion Ads (compressed 12s web previews from Desktop files)
+    const VIDEO_SAMPLES = [
+      {
+        id: 'vid-noir',
+        title: 'Crafted in Fire — Kitchen Meta Ad',
+        client: 'Noir Restaurant & Lounge',
+        format: '9:16 Reels Ad',
+        duration: '0:24 full · 0:12 preview',
+        market: 'Sri Lanka',
+        poster: 'assets/20-74a93da266.jpg',
+        video: 'assets/21-8e3f4230c8.mp4',
+        desc: 'Cinematic vertical restaurant Meta Ad showcasing sizzling wok prep, signature logo reveal, and moody fine-dining typography built for Instagram Reels & Facebook Feeds.',
+        notes: ['High-retention kitchen action hook', 'Brand-aligned dark dining visual grade']
+      },
+      {
+        id: 'vid-pizza',
+        title: 'Fresh Baked Pizza Promo Reel',
+        client: 'Pizza Gallery (Welimada)',
+        format: '9:16 4K Reels Ad',
+        duration: '0:15 full · 0:12 preview',
+        market: 'Sri Lanka',
+        poster: 'assets/22-026dfcac32.jpg',
+        video: 'assets/23-c960a4bd50.mp4',
+        desc: 'Appetite-first 4K vertical promo reel featuring close-up oven textures, logo stamp, and direct Welimada contact numbers for fast WhatsApp & phone orders.',
+        notes: ['Macro food close-up opening hook', 'Clear on-screen handle & hotline']
+      },
+      {
+        id: 'vid-serendib',
+        title: 'Wrapped with Love — Brand Reel',
+        client: 'Serendib Petals',
+        format: '9:16 Delivery Reel',
+        duration: '0:28 full · 0:12 preview',
+        market: 'Sri Lanka',
+        poster: 'assets/24-af73ee9bf8.jpg',
+        video: 'assets/25-4dc7a0dddb.mp4',
+        desc: 'Warm gifting-focused vertical story reel crafted for Serendib Petals combining emotional doorstep delivery vibes with clean branded pink/white typography.',
+        notes: ['Storytelling gifting sequence', 'Designed for mobile-first Reels viewing']
+      },
+      {
+        id: 'vid-thapro',
+        title: 'Chop Suey Deal Motion Poster',
+        client: 'Thapro Flames',
+        format: '1:1 Motion Ad',
+        duration: '0:16 full · 0:12 preview',
+        market: 'Melbourne, AU',
+        poster: 'assets/26-941ad65a4f.jpg',
+        video: 'assets/27-dae7076110.mp4',
+        desc: 'Animated festive menu deal video created for a Melbourne Sri Lankan restaurant — combining steam motion, bold $34 offer badges, and seasonal holiday details.',
+        notes: ['Eye-catching animated steam & typography', 'Tailored for Melbourne festive promo']
+      }
+    ];
+
+    let activeFilter = 'all';
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      const items = activeFilter === 'all' ? PORTFOLIO : PORTFOLIO.filter(p => p.category === activeFilter);
+      grid.innerHTML = items.map((item, idx) => `
+        <button type="button" data-p-id="${item.id}" class="portfolio-card text-left group bg-white rounded-2xl border border-slate-200/90 overflow-hidden card-hover flex flex-col">
+          <div class="img-frame relative aspect-[4/4.3] w-full bg-slate-100 overflow-hidden">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover object-top" />
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-slate-800 shadow-xs">${item.market}</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <span class="text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                View Details
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="p-4.5 flex-1 flex flex-col justify-between px-5 py-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-1">${item.categoryLabel}</div>
+              <h3 class="font-bold text-slate-950 text-base leading-snug">${item.title}</h3>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">${item.client}</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>${item.format}</span>
+              <span class="text-slate-800 group-hover:text-pink-600 transition">Inspect →</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.portfolio-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const list = activeFilter === 'all' ? PORTFOLIO : PORTFOLIO.filter(p => p.category === activeFilter);
+          const idx = list.findIndex(x => x.id === btn.dataset.pId);
+          openLightbox(list.map(x => ({
+            img: x.img,
+            title: x.title,
+            client: x.client,
+            category: x.categoryLabel,
+            market: x.market,
+            desc: x.desc,
+            meta: [
+              ['Format', x.format],
+              ['Focus', x.notes[0]],
+              ['Highlight', x.notes[1]]
+            ]
+          })), idx);
+        });
+      });
+    }
+
+    function renderResults() {
+      const grid = document.getElementById('resultsGrid');
+      grid.innerHTML = AD_RESULTS.map((r, idx) => `
+        <button type="button" data-r-idx="${idx}" class="result-card text-left bg-white rounded-2xl border border-slate-200 p-5 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600">${r.client}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Verified</span>
+            </div>
+            <div class="text-3xl font-extrabold text-slate-950 tracking-tight">${r.metricBig}</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">${r.metricLabel}</div>
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5">
+              ${r.stats.map(([k, v]) => `
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-500">${k}</span>
+                  <span class="font-semibold text-slate-900">${v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-600">
+            <span>${r.campaign}</span>
+            <span>Proof →</span>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.result-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.rIdx);
+          openLightbox(AD_RESULTS.map(r => ({
+            img: r.img,
+            title: r.campaign,
+            client: r.client,
+            category: 'Meta Ads Proof',
+            market: 'Verified Screenshot',
+            desc: r.desc,
+            meta: [[r.metricLabel, r.metricBig], ...r.stats]
+          })), idx);
+        });
+      });
+    }
+
+    function openLightbox(items, index) {
+      lightboxItems = items;
+      lightboxIndex = index;
+      updateLightbox();
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+
+    function renderVideos() {
+      const grid = document.getElementById('videosGrid');
+      grid.innerHTML = VIDEO_SAMPLES.map((v, idx) => `
+        <button type="button" data-v-idx="${idx}" class="video-card text-left group bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden card-hover flex flex-col">
+          <div class="relative aspect-[9/12] w-full bg-black overflow-hidden">
+            <img src="${v.poster}" alt="${v.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-slate-950/80 border border-white/15 text-[10px] font-bold text-white backdrop-blur-sm">${v.format}</span>
+            </div>
+            <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-semibold text-slate-200">
+              ${v.market}
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-14 h-14 rounded-full brand-gradient text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-medium text-slate-200">
+              <span class="inline-flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
+                Play with sound
+              </span>
+              <span class="text-slate-300">0:12 clip</span>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-pink-400 mb-1">${v.client}</div>
+              <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${v.title}</h3>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+              <span>${v.duration}</span>
+              <span class="text-white group-hover:text-pink-400 transition">Watch →</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.video-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.vIdx);
+          openLightbox(VIDEO_SAMPLES.map(v => ({
+            type: 'video',
+            img: v.poster,
+            video: v.video,
+            title: v.title,
+            client: v.client,
+            category: 'Video Ad / Reel',
+            market: v.market,
+            desc: v.desc,
+            meta: [
+              ['Format', v.format],
+              ['Duration', v.duration],
+              ['Hook', v.notes[0]],
+              ['Style', v.notes[1]]
+            ]
+          })), idx);
+        });
+      });
+    }
+
+    function updateLightbox() {
+      const it = lightboxItems[lightboxIndex];
+      const imgEl = document.getElementById('lbImg');
+      const vidEl = document.getElementById('lbVideo');
+      try { vidEl.pause(); } catch (_) {}
+      if (it.type === 'video' && it.video) {
+        imgEl.classList.add('hidden');
+        vidEl.classList.remove('hidden');
+        vidEl.poster = it.img || '';
+        vidEl.src = it.video;
+        vidEl.currentTime = 0;
+        vidEl.play().catch(() => {});
+      } else {
+        vidEl.classList.add('hidden');
+        vidEl.removeAttribute('src');
+        imgEl.classList.remove('hidden');
+        imgEl.src = it.img;
+        imgEl.alt = it.title;
+      }
+      document.getElementById('lbCategory').textContent = it.category;
+      document.getElementById('lbMarket').textContent = it.market;
+      document.getElementById('lbTitle').textContent = it.title;
+      document.getElementById('lbClient').textContent = it.client;
+      document.getElementById('lbDesc').textContent = it.desc;
+      document.getElementById('lbMeta').innerHTML = it.meta.map(([k, v]) => `
+        <div class="flex items-start justify-between gap-3">
+          <span class="text-slate-500 shrink-0">${k}</span>
+          <span class="font-semibold text-slate-900 text-right">${v}</span>
+        </div>
+      `).join('');
+    }
+
+    function closeLightbox() {
+      const vidEl = document.getElementById('lbVideo');
+      if (vidEl) { try { vidEl.pause(); } catch (_) {} vidEl.removeAttribute('src'); vidEl.classList.add('hidden'); }
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openBriefModal(presetNote = '') {
+      closeLightbox();
+      const modal = document.getElementById('briefModal');
+      if (presetNote) document.getElementById('bNotes').value = presetNote;
+      document.getElementById('briefPreviewWrap').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBriefModal() {
+      const modal = document.getElementById('briefModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Event bindings
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPortfolio();
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+      updateLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+      updateLightbox();
+    });
+    document.getElementById('lbStartBtn').addEventListener('click', () => {
+      const cur = lightboxItems[lightboxIndex];
+      openBriefModal(`Liked the "${cur.title}" (${cur.client}) style.`);
+    });
+
+    ['openBriefBtn', 'heroBriefBtn', 'footerBriefBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => openBriefModal());
+    });
+    document.getElementById('briefClose').addEventListener('click', closeBriefModal);
+    document.getElementById('briefModal').addEventListener('click', (e) => {
+      if (e.target.id === 'briefModal') closeBriefModal();
+    });
+
+    document.getElementById('briefForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const cat = document.getElementById('bCat').value;
+      const goal = document.getElementById('bGoal').value;
+      const lang = document.getElementById('bLang').value;
+      const loc = document.getElementById('bLoc').value.trim() || 'Not specified';
+      const notes = document.getElementById('bNotes').value.trim() || 'None';
+
+      const msg = [
+        `Hi tiny ads! I'd like to set up a Meta Ads campaign.`,
+        `• Business: ${name}`,
+        `• Category: ${cat}`,
+        `• Main Goal: ${goal}`,
+        `• Language: ${lang}`,
+        `• Target Area: ${loc}`,
+        `• Notes: ${notes}`
+      ].join('\n');
+
+      document.getElementById('briefPreview').textContent = msg;
+      document.getElementById('briefPreviewWrap').classList.remove('hidden');
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(msg);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          copied = true;
+        } catch (_) {}
+      }
+      showToast(copied ? 'Brief copied to clipboard!' : 'Brief generated below — copy and send!');
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Keyboard shortcuts for Lightbox / Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeBriefModal();
+      } else if (!document.getElementById('lightbox').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') {
+          lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+          updateLightbox();
+        } else if (e.key === 'ArrowRight') {
+          lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+          updateLightbox();
+        }
+      }
+    });
+
+    // Init
+    renderPortfolio();
+    renderVideos();
+    renderResults();
+  </script>
+</body>
+</html>
