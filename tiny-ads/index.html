@@ -161,7 +161,7 @@
             </div>
             <div>
               <div class="text-2xl font-extrabold text-slate-950 tracking-tight">13+</div>
-              <div class="text-xs text-slate-500 mt-0.5">Posters + 4 video ads</div>
+              <div class="text-xs text-slate-500 mt-0.5">Posters + 7 video ads</div>
             </div>
             <div>
               <div class="text-2xl font-extrabold text-slate-950 tracking-tight">SL & AU</div>
@@ -217,7 +217,7 @@
           </div>
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-300 bg-pink-500/15 border border-pink-400/30 px-3 py-1.5 rounded-full self-start md:self-auto">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            4 Playable Previews
+            7 Playable Videos
           </span>
         </div>
 
@@ -226,7 +226,7 @@
         </div>
 
         <p class="text-xs text-slate-400 mt-6 text-center">
-          Preview clips are compressed 12-second cuts with audio for instant web loading. Full 1080p/4K masters are delivered for client Meta Ads launches.
+          Videos include 12-second portfolio previews and full-length, web-optimized reels with original audio.
         </p>
       </div>
     </section>
@@ -816,7 +816,7 @@
     ];
 
 
-    // Playable Video Reels & Motion Ads (compressed 12s web previews from Desktop files)
+    // Playable Video Reels & Motion Ads (previews and full-length web-optimized videos)
     const VIDEO_SAMPLES = [
       {
         id: 'vid-noir',
@@ -865,6 +865,54 @@
         video: 'assets/27-dae7076110.mp4',
         desc: 'Animated festive menu deal video created for a Melbourne Sri Lankan restaurant — combining steam motion, bold $34 offer badges, and seasonal holiday details.',
         notes: ['Eye-catching animated steam & typography', 'Tailored for Melbourne festive promo']
+      },
+      {
+        "id": "vid-noir-interiors",
+        "title": "Let the World Slow Down — Interior Showcase",
+        "client": "Noir Restaurant & Lounge",
+        "format": "9:16 Interior Reel",
+        "duration": "0:29 full video",
+        "clipLabel": "0:29 full",
+        "market": "Sri Lanka",
+        "poster": "assets/noir-interiors-poster.jpg",
+        "video": "assets/noir-interiors.mp4",
+        "desc": "A cinematic tour of Noir’s dining spaces, warm lighting and intimate interiors, ending with the brand’s invitation to enjoy the moment.",
+        "notes": [
+          "Atmospheric venue walkthrough",
+          "Warm cinematic hospitality visuals"
+        ]
+      },
+      {
+        "id": "vid-noir-chef-story",
+        "title": "Behind the Kitchen — Chef Story",
+        "client": "Noir Restaurant & Lounge",
+        "format": "9:16 Interview Reel",
+        "duration": "1:45 full video",
+        "clipLabel": "1:45 full",
+        "market": "Sri Lanka",
+        "poster": "assets/noir-chef-interview-poster.jpg",
+        "video": "assets/noir-chef-interview.mp4",
+        "desc": "A behind-the-scenes interview intercut with kitchen preparation and food visuals, presenting the people and story behind Noir.",
+        "notes": [
+          "Interview-led storytelling",
+          "Kitchen B-roll and bilingual subtitles"
+        ]
+      },
+      {
+        "id": "vid-noir-presenter",
+        "title": "Experience Noir — Presenter-Led Restaurant Tour",
+        "client": "Noir Restaurant & Lounge",
+        "format": "9:16 Presenter Reel",
+        "duration": "1:11 full video",
+        "clipLabel": "1:11 full",
+        "market": "Sri Lanka",
+        "poster": "assets/noir-presenter-tour-poster.jpg",
+        "video": "assets/noir-presenter-tour.mp4",
+        "desc": "A presenter-led restaurant experience highlighting Noir’s spaces, menu and dining atmosphere through a series of lifestyle and food shots.",
+        "notes": [
+          "Presenter-led venue experience",
+          "Interior, menu and food showcase"
+        ]
       }
     ];
 
@@ -1009,7 +1057,7 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
                 Play with sound
               </span>
-              <span class="text-slate-300">0:12 clip</span>
+              <span class="text-slate-300">${v.clipLabel || '0:12 clip'}</span>
             </div>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
