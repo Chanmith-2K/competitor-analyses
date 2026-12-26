@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="otter-logo.svg" type="image/svg+xml" />
+  <title>Otter &amp; Co. — Digital Marketing & Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    section[id] { scroll-margin-top: 76px; }
+    #showProjects.hidden { display:none; }
+    :root {
+      --meta-blue: #1877F2;
+      --meta-blue-dark: #0D5FD6;
+      --ig-magenta: #E1306C;
+      --ig-coral: #F56040;
+      --ink: #0F172A;
+      --muted: #475569;
+      --surface: #F8FAFC;
+    }
+    body {
+      font-family: 'Poppins', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sinhala {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+    }
+    .brand-gradient {
+      background: linear-gradient(100deg, #121212 0%, #3b414a 100%);
+    }
+    .brand-text-gradient {
+      background: linear-gradient(100deg, #121212 0%, #59616d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(600px circle at 12% 18%, rgba(15, 23, 42, 0.055), transparent 58%),
+        radial-gradient(560px circle at 88% 12%, rgba(100, 116, 139, 0.08), transparent 56%),
+        radial-gradient(480px circle at 50% 95%, rgba(15, 23, 42, 0.02), transparent 60%);
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(.22,.61,.36,1), box-shadow 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -18px rgba(15, 23, 42, 0.16);
+    }
+    .filter-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-item.open .faq-body {
+      max-height: 320px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+    }
+    .img-frame img {
+      transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
+    }
+    .card-hover:hover .img-frame img {
+      transform: scale(1.035);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/75">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center shrink-0" aria-label="Otter &amp; Co. home">
+        <img src="otter-logo.svg" alt="" class="h-8 sm:h-9 w-auto object-contain mr-2" /><span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">Otter &amp; Co.</span>
+      </a>
+      <nav class="hidden xl:flex items-center gap-3.5 text-sm font-medium text-slate-600"><a href="#process" class="hover:text-slate-950 transition">How it works</a><a href="#work" class="hover:text-slate-950 transition">Work</a><a href="#projects" class="hover:text-slate-950 transition">Projects</a><a href="#mass-concepts" class="hover:text-slate-950 transition">Concepts</a><a href="#videos" class="hover:text-slate-950 transition">Videos</a><a href="#results" class="hover:text-slate-950 transition">High Performance</a><a href="#faq" class="hover:text-slate-950 transition">FAQ</a></nav>
+      <div class="flex items-center gap-2.5">
+        <button id="openBriefBtn" class="brand-gradient text-white text-sm font-semibold px-4 sm:px-5 py-2 rounded-full shadow-sm hover:opacity-95 transition whitespace-nowrap">
+          Start a Project
+        </button>
+        <button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-medium text-slate-700"><a href="#process" class="block py-2 hover:text-blue-600">How it works</a><a href="#work" class="block py-2 hover:text-blue-600">Work</a><a href="#projects" class="block py-2 hover:text-blue-600">Projects</a><a href="#mass-concepts" class="block py-2 hover:text-blue-600">Concepts</a><a href="#tutorbase" class="block py-2 hover:text-blue-600">Tutorbase</a><a href="#videos" class="block py-2 hover:text-blue-600">Videos</a><a href="#results" class="block py-2 hover:text-blue-600">High Performance</a><a href="#faq" class="block py-2 hover:text-blue-600">FAQ</a></div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-glow border-b border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-22">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-700 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Digital Marketing · Creative Studio · Paid Media
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-950 leading-[1.09]">
+            Research-led <span class="brand-text-gradient">digital growth.</span>
+          </h1>
+
+          <p class="sinhala mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            ඔබේ business එකට ගැළපෙන research, digital marketing strategy, creative design, video content සහ performance marketing solutions එකම තැනකින්. <span class="font-semibold text-slate-900">ඔබේ goals අනුව අපි campaign එක සැලසුම් කර ක්‍රියාත්මක කරනවා.</span>
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#work" class="inline-flex items-center gap-2 bg-slate-950 text-white text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full hover:bg-slate-800 transition shadow-sm">
+              View Our Work
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <button id="heroBriefBtn" class="inline-flex items-center gap-2 bg-white text-slate-900 border border-slate-300 text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full hover:border-slate-400 hover:bg-slate-50 transition">
+              Send Project Brief
+              <svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">LKR 22</div>
+              <div class="text-xs text-slate-500 mt-0.5">Reported cost / msg</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">24 hrs</div>
+              <div class="text-xs text-slate-500 mt-0.5">Eligible setup after approvals</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">SL & AU</div>
+              <div class="text-xs text-slate-500 mt-0.5">Local & Melbourne clients</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-950 tracking-tight">360°</div>
+              <div class="text-xs text-slate-500 mt-0.5">Strategy, creative & paid media</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="process" class="bg-slate-950 text-white py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-[1.3fr_0.7fr] gap-8 items-end mb-10">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">From your brief to an ad ready to launch.</h2>
+            <p class="sinhala mt-4 text-slate-300 leading-relaxed max-w-2xl">අපි නිකන් post එකක් boost කරන්නේ නැහැ. ඔබේ business එක තේරුම් අරගෙන, research කරලා, plan එක සාකච්ඡා කරලා නිවැරදි campaign එක Meta Ads Manager තුළ සකස් කරනවා.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-700 bg-slate-900 p-6">
+            <div class="text-5xl font-extrabold tracking-tight text-white">24<span class="text-2xl text-blue-300 ml-1">hrs</span></div>
+            <p class="font-semibold mt-2">Eligible campaign setup turnaround</p>
+            <p class="text-xs leading-relaxed text-slate-400 mt-2">For eligible campaign setups after required access, assets and client approvals. Creative production and Meta review are separate.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <article class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="text-sm font-bold text-blue-400 mb-3">01 · BRIEF</div><h3 class="text-lg font-bold">Understand your business</h3>
+            <p class="sinhala text-sm text-slate-300 mt-2 leading-relaxed">Business එක, product/service එක, customer සහ campaign goal එක ගැන සාකච්ඡා කරමු.</p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4"><li>• Offer, target area and customer profile</li><li>• Desired result and Meta ad budget</li><li>• Agree the project scope</li></ul>
+          </article>
+          <article class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="text-sm font-bold text-blue-400 mb-3">02 · ACCESS</div><h3 class="text-lg font-bold">Connect your ad assets securely</h3>
+            <p class="sinhala text-sm text-slate-300 mt-2 leading-relaxed">Meta Business Portfolio හරහා අවශ්‍ය Page සහ Ad Account access ලබාගන්නවා.</p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4"><li>• Required Facebook / Instagram assets</li><li>• Existing ad account and destination check</li><li>• No passwords or OTPs required</li></ul>
+          </article>
+          <article class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="text-sm font-bold text-blue-400 mb-3">03 · RESEARCH</div><h3 class="text-lg font-bold">Audience &amp; competitor research</h3>
+            <p class="sinhala text-sm text-slate-300 mt-2 leading-relaxed">Campaign එකට ගැළපෙන customer segment, offer සහ competitor messaging ගැන focused research එකක් කරනවා.</p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4"><li>• Audience, location and buying intent</li><li>• Public competitor ads &amp; offers</li><li>• Existing creative and call-to-action review</li></ul>
+          </article>
+          <article class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="text-sm font-bold text-blue-400 mb-3">04 · PLAN</div><h3 class="text-lg font-bold">Agree the campaign plan</h3>
+            <p class="sinhala text-sm text-slate-300 mt-2 leading-relaxed">Research එක මත objective, audience, budget, duration සහ creative direction එක යෝජනා කරලා ඔබේ approval එක ගන්නවා.</p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4"><li>• Objective &amp; conversion destination</li><li>• Targeting, placements and schedule</li><li>• Creative and content direction</li></ul>
+          </article>
+          <article class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="text-sm font-bold text-blue-400 mb-3">05 · BUILD</div><h3 class="text-lg font-bold">Build and quality-check</h3>
+            <p class="sinhala text-sm text-slate-300 mt-2 leading-relaxed">Approved plan එක අනුව ad creative, copy සහ campaign structure එක සකස් කරලා quality check කරනවා.</p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4"><li>• Copy, visual and CTA alignment</li><li>• Budget, audience and destination checks</li><li>• Preview for your final approval</li></ul>
+          </article>
+          <article class="rounded-2xl bg-slate-900 border border-slate-800 p-6">
+            <div class="text-sm font-bold text-blue-400 mb-3">06 · HANDOVER</div><h3 class="text-lg font-bold">Submit &amp; hand over</h3>
+            <p class="sinhala text-sm text-slate-300 mt-2 leading-relaxed">ඔබේ අනුමැතියෙන් campaign එක Meta review වෙත submit කරලා setup details සහ next steps ලබාදෙනවා.</p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4"><li>• Configured campaign in your account</li><li>• Setup summary and budget controls</li><li>• You retain ownership and control</li></ul>
+          </article>
+        </div>
+        <div class="mt-8 grid md:grid-cols-2 gap-5">
+          <article class="rounded-2xl bg-white text-slate-950 p-6 sm:p-7">
+            <h3 class="text-lg font-extrabold">What we need from you</h3>
+            <ul class="mt-4 text-sm text-slate-700 space-y-2.5"><li>✓ Business name, page link &amp; contact destination</li><li>✓ Product/offer, target location &amp; ad objective</li><li>✓ Daily or total ad budget and campaign duration</li><li>✓ Required asset access and brand materials</li></ul>
+            <button id="processBriefBtn" class="brand-gradient text-white px-5 py-3 rounded-full font-semibold text-sm mt-6 w-full sm:w-auto">Send your project brief</button>
+          </article>
+          <article class="rounded-2xl bg-slate-900 border border-slate-700 p-6 sm:p-7">
+            <h3 class="text-lg font-extrabold">What you receive</h3>
+            <ul class="mt-4 text-sm text-slate-300 space-y-2.5"><li>✓ Focused research and agreed campaign plan</li><li>✓ Ad copy and creative assets as agreed</li><li>✓ Meta Ads Manager setup, preview and submission</li><li>✓ Campaign handover and spending guidance</li></ul>
+            <p class="mt-5 text-xs text-slate-400 leading-relaxed">Media spend is separate. Ongoing management, video production, and content delivery timelines are agreed for each project. <a href="https://si-lk.facebook.com/business/ads/review-policy-guidelines" target="_blank" rel="noopener noreferrer" class="underline text-blue-300">Meta’s review process</a> may take longer than 24 hours.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Samples Portfolio -->
+    <section id="work" class="py-16 sm:py-22 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-9">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Portfolio · අපේ නිර්මාණ</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">Selected Work Samples</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-600 mt-2">
+              Click any sample to inspect full details, client market & creative strategy.
+            </p>
+          </div>
+          <!-- Category Filter Tabs -->
+          <div id="filterBar" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">All</button>
+            <button data-filter="food" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Food & Hospitality</button>
+            <button data-filter="education" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Education</button>
+            <button data-filter="agri" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Agri & Retail</button>
+            <button data-filter="brand" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:border-slate-400 transition">Product & Brand</button>
+          </div>
+        </div>
+
+        <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="projects" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Curated Project Portfolio</h2>
+        <p class="sinhala text-slate-600 mt-2 max-w-2xl">විවිධ ව්‍යාපාර සඳහා නිර්මාණය කළ original designs, organic content සහ client project assets.</p>
+        <div id="projectFilters" class="flex flex-wrap gap-2 mt-6 mb-7">
+          <button data-project-filter="Creative designs" class="project-filter filter-btn active px-4 py-2 rounded-full text-sm font-semibold border border-slate-300">Creative designs</button>
+          <button data-project-filter="Client project work" class="project-filter filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-300">Client project work</button>
+        </div>
+        <div id="projectGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+        <button id="showProjects" class="mt-7 block mx-auto px-6 py-3 rounded-full border border-slate-300 font-semibold text-sm hover:bg-white transition">Show more projects</button>
+      </div>
+    </section>
+
+    <section id="mass-concepts" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+          <div class="lg:pt-4">
+            <p class="text-sm font-semibold text-blue-600">MASS Agriculture · Sri Lanka</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Agricultural Video Concepts</h2>
+            <p class="text-slate-600 mt-4 leading-relaxed">Two creative directions: a cinematic farmer story and a presenter-led product explainer. Both are supplied concept stills, not playable videos or reported ad results. <a href="#tutorbase" class="text-blue-600 underline underline-offset-2">See the Tutorbase creative concepts</a>.</p>
+            <div class="mt-7 space-y-5">
+              <div class="border-l-2 border-blue-600 pl-4"><h3 class="font-bold">Farmer-first storytelling</h3><p class="text-sm text-slate-600 mt-1">A human-centred approach that connects the product to everyday farming.</p></div>
+              <div class="border-l-2 border-blue-600 pl-4"><h3 class="font-bold">Product education</h3><p class="text-sm text-slate-600 mt-1">An explainer format that introduces the seed product and creates space for a clear product message.</p></div>
+            </div>
+          </div>
+          <div id="massGrid" class="grid grid-cols-2 gap-4 sm:gap-6"></div>
+        </div>
+      </div>
+    </section>
+    <section id="tutorbase" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl mb-8">
+          <p class="text-sm font-semibold text-blue-600">Tutorbase · East London, UK</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">GCSE Lead Generation Creative Strategy</h2>
+          <p class="text-slate-600 mt-3">Three static creative concepts and two video storyboards, developed for a test targeting parents of GCSE students. The strategy centres on Tutorbase’s Grade Guarantee, personalised learning and parent visibility.</p>
+          <p class="text-sm text-slate-500 mt-2">Concept portfolio — not reported campaign performance.</p>
+        </div>
+        <div id="tutorGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Video Reels & Motion Ads -->
+    <section id="videos" class="py-16 sm:py-22 bg-slate-950 text-white border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-2">Video Portfolio · Reels & Motion Ads</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Video Ads That Stop the Scroll</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
+              අපි නිර්මාණය කළ Meta Reels, Motion Ads සහ Promo Videos වල playable previews පහළින් බලන්න. ඕනෑම video card එකක් click කරලා sound එක්ක play කරන්න.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-300 bg-pink-500/15 border border-pink-400/30 px-3 py-1.5 rounded-full self-start md:self-auto">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            7 Playable Videos
+          </span>
+        </div>
+
+        <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <p class="text-xs text-slate-400 mt-6 text-center">
+          Videos include 12-second portfolio previews and full-length, web-optimized reels with original audio.
+        </p>
+      </div>
+    </section>
+
+    <!-- Verified Meta Ads Results Section -->
+    <section id="results" class="py-16 sm:py-22 bg-slate-50 border-y border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-pink-600 mb-2">Campaign Evidence · සැබෑ ප්‍රතිඵල</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">High-Performing Campaigns Only</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+              Meta Ads Manager එකේ “High performing” badge එක තිබෙන campaigns පමණයි. එක් එක් card එකේ original screenshot evidence එකත් බලන්න.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full self-start md:self-auto">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            Ads Manager Screenshots
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-500 mb-5">10 campaigns marked “High performing” in the supplied Sample Paid.pdf. Historical results, not guaranteed outcomes. Engagement, reach and messaging are kept distinct.</p>
+        <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="py-16 sm:py-22 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">More than a boosted post.</h2>
+          <p class="sinhala text-sm sm:text-base text-slate-600 mt-2">ඔබේ ව්‍යාපාරයේ growth goals අනුව strategy, content සහ paid campaigns එකට සම්බන්ධ කරනවා.</p>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+          <table class="w-full text-left border-collapse min-w-[560px]">
+            <thead><tr class="bg-slate-50 border-b border-slate-200">
+              <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider text-slate-500">Capability</th>
+              <th class="py-4 px-5 text-sm font-bold text-slate-600">Basic Post Promotion</th>
+              <th class="py-4 px-5 text-sm font-extrabold text-slate-900 bg-slate-100">Otter &amp; Co.</th>
+            </tr></thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr><td class="py-4 px-5 font-semibold">Strategy</td><td class="py-4 px-5 text-slate-600">Promote existing content</td><td class="py-4 px-5 font-semibold bg-slate-50">Audience research, offer positioning and campaign plan</td></tr>
+              <tr><td class="py-4 px-5 font-semibold">Creative</td><td class="py-4 px-5 text-slate-600">Existing post</td><td class="py-4 px-5 font-semibold bg-slate-50">Custom ad design, video concepts and content production</td></tr>
+              <tr><td class="py-4 px-5 font-semibold">Paid media</td><td class="py-4 px-5 text-slate-600">Basic promotion controls</td><td class="py-4 px-5 font-semibold bg-slate-50">Meta Ads Manager campaign structure and objectives</td></tr>
+              <tr><td class="py-4 px-5 font-semibold">Performance</td><td class="py-4 px-5 text-slate-600">Post-level insights</td><td class="py-4 px-5 font-semibold bg-slate-50">Measurement, reporting and optimisation as agreed</td></tr>
+              <tr><td class="py-4 px-5 font-semibold">Growth support</td><td class="py-4 px-5 text-slate-600">Individual post promotion</td><td class="py-4 px-5 font-semibold bg-slate-50">Coordinated project or ongoing support based on your goals</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 sm:py-22 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">FAQ</p>
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-950">Common Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base"><span>What does the 24-hour campaign setup mean?</span><span class="faq-icon text-xl text-slate-400 transition-transform">+</span></button>
+            <div class="faq-body"><p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">අවශ්‍ය access, approved brief සහ assets ලැබුණු පසු සුදුසු campaign setup එකක් පැය 24 ඇතුළත සකස් කිරීමට අපේ ඉලක්කයයි. Video production, creative production සහ Meta review සඳහා වෙනම කාලසීමා අදාළ වේ.</p></div>
+          </div>
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base"><span>Do I need to share my Facebook password?</span><span class="faq-icon text-xl text-slate-400 transition-transform">+</span></button>
+            <div class="faq-body"><p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">නැහැ. Meta Business Portfolio තුළ අවශ්‍ය asset permissions විතරක් ලබාදෙන්න පුළුවන්. Passwords, OTPs හෝ personal login details share කරන්න අවශ්‍ය නැහැ.</p></div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span class="sinhala">Ad budget එකත් service fee එකටම අයිතිද?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                නැහැ. Service scope එක සහ fee එක මුලින් සාකච්ඡා කරනවා. Facebook / Instagram සඳහා අවශ්‍ය ad spend එක වෙනම සැලසුම් කර Meta වෙත ගෙවනවා.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span class="sinhala">Retargeting සහ monthly management ඇතුළත්ද?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                ඔව්, ඔබේ business එකට අවශ්‍ය නම් ongoing management, retargeting සහ optimisation සඳහා වෙනම strategy එකක් සැලසුම් කරන්න පුළුවන්. Scope එක සාකච්ඡා කර එකඟ වෙමු.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span class="sinhala">මගේ business එකට හරියන creative style එක කොහොමද තෝරන්නේ?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                උඩ තියෙන work samples වලින් ඔබට food, education, retail, agriculture, product & brand niches වල අපි කරපු විවිධ styles බලන්න පුළුවන්. ඔබේ audience එකට ගැළපෙන creative direction එකක් research මත යෝජනා කරනවා.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base">
+              <span>Do you work with international clients (e.g., Australia)?</span>
+              <span class="faq-icon text-xl text-slate-400 transition-transform">+</span>
+            </button>
+            <div class="faq-body">
+              <p class="px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Yes — several portfolio pieces above were created for Melbourne-based food & hospitality brands like Thapro Flames and House of Ceylon. Campaigns can be built in English, Sinhala, or bilingual format.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <div class="rounded-3xl brand-gradient p-[1.5px] shadow-lg">
+          <div class="bg-white rounded-[22px] px-6 py-12 sm:px-12">
+            <img src="otter-logo.svg" alt="" class="h-12 w-auto mx-auto mb-2" /><div class="font-extrabold tracking-tight text-2xl mb-5">Otter &amp; Co.</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">Ready to grow your business?</h2>
+            <p class="sinhala text-sm sm:text-base text-slate-600 mt-3 max-w-xl mx-auto">
+              අපේ work samples බැලුවා නම්, ඔබේ business details ටික තත්පර 30කින් brief builder එකෙන් හදලා අපිට message එකක් දාන්න.
+            </p>
+            <div class="mt-7 flex flex-wrap justify-center gap-3">
+              <button id="footerBriefBtn" class="brand-gradient text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-sm hover:opacity-95 transition">
+                Build My Project Brief
+              </button>
+              <a href="#work" class="bg-slate-100 text-slate-800 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full hover:bg-slate-200 transition">
+                Back to Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white tracking-tight text-sm">Otter &amp; Co.</span>
+        <span>·</span>
+        <span>Digital Marketing & Creative Studio</span>
+      </div>
+      <div>© 2026 Otter &amp; Co. · Digital Marketing & Creative Studio</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal (for Work Samples & Proof Screenshots) -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col md:flex-row">
+      <button id="lbClose" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-900 transition" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="md:w-3/5 bg-slate-950 flex items-center justify-center p-3 sm:p-5 relative min-h-[260px] max-h-[55vh] md:max-h-[90vh]">
+        <img id="lbImg" src="" alt="" class="max-w-full max-h-[50vh] md:max-h-[82vh] w-auto h-auto object-contain rounded-lg" />
+        <video id="lbVideo" controls playsinline preload="metadata" class="hidden max-w-full max-h-[50vh] md:max-h-[82vh] w-auto h-auto object-contain rounded-lg bg-black"></video>
+        <button id="lbPrev" class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center transition" aria-label="Previous">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="lbNext" class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white items-center justify-center transition" aria-label="Next">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="md:w-2/5 p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="lbCategory" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700"></span>
+            <span id="lbMarket" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600"></span>
+          </div>
+          <h3 id="lbTitle" class="text-xl font-extrabold text-slate-950 leading-snug"></h3>
+          <p id="lbClient" class="text-sm font-medium text-pink-600 mt-1"></p>
+          <p id="lbDesc" class="sinhala text-sm text-slate-600 leading-relaxed mt-4"></p>
+
+          <div id="lbMeta" class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600"></div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <button id="lbStartBtn" class="w-full brand-gradient text-white text-sm font-semibold py-3 rounded-xl hover:opacity-95 transition">
+            Want a similar ad for my business
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brief Builder Modal -->
+  <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6 sm:p-7 max-h-[92vh] overflow-y-auto">
+      <button id="briefClose" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h3 class="text-xl font-extrabold text-slate-950">Quick Project Brief</h3>
+      <p class="sinhala text-sm text-slate-600 mt-1">පහළ විස්තර fill කරලා message එක copy කරලා WhatsApp / Messenger එකෙන් එවන්න.</p>
+
+      <form id="briefForm" class="mt-5 space-y-4">
+        <div><label for="bService" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Service interested in</label>
+          <select id="bService" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="Not decided">Help me choose</option><option>Digital marketing strategy</option><option>Meta Ads & performance marketing</option><option>Creative design & social content</option><option>Video production / reels</option><option>Ongoing marketing support</option>
+          </select></div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Business / Brand Name</label>
+          <input id="bName" type="text" placeholder="e.g., Ceylon Bites Café" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Category</label>
+            <select id="bCat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>Food & Restaurant</option>
+              <option>Education / Tuition Class</option>
+              <option>Agriculture / Product</option>
+              <option>Retail / Local Service</option>
+              <option>Gifting / E-Commerce</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Main Goal</label>
+            <select id="bGoal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>More WhatsApp / Inbox Messages</option>
+              <option>Promote a Menu / Offer</option>
+              <option>Fill a Class / Event</option>
+              <option>Hiring / Recruitment</option>
+              <option>Brand Awareness & Reach</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Language Preference</label>
+            <select id="bLang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>Sinhala + English Mix</option>
+              <option>Sinhala Only</option>
+              <option>English Only</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Target Location</label>
+            <input id="bLoc" type="text" placeholder="e.g., Colombo / Melbourne" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="bPage" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Facebook Page / Instagram / Website</label>
+          <input id="bPage" type="text" placeholder="Paste your business page link" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label for="bOffer" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Product, service or offer</label>
+          <input id="bOffer" type="text" placeholder="e.g., New Grade 05 class / lunch buffet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div><label for="bBudget" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Meta ad budget</label>
+            <input id="bBudget" type="text" placeholder="e.g., LKR 1,000/day" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" /></div>
+          <div><label for="bDuration" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Campaign duration</label>
+            <input id="bDuration" type="text" placeholder="e.g., 7 days" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" /></div>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">Share only business details. Do not enter passwords, OTPs, or payment card information.</p>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Notes / Reference Sample (Optional)</label>
+          <textarea id="bNotes" rows="2" placeholder="Any offer details or sample style you liked..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full brand-gradient text-white font-semibold text-sm py-3 rounded-xl hover:opacity-95 transition">
+          Copy Ready-to-Send Brief
+        </button>
+      </form>
+
+      <div id="briefPreviewWrap" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-emerald-800">Your brief — paste in WhatsApp / Messenger:</span>
+        </div>
+        <pre id="briefPreview" class="text-xs text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-slate-950 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // Portfolio data (100% grounded in actual Desktop/Work Samples, Tabro, Serendib Petals & Google Drive files)
+    const PORTFOLIO = [
+      {
+        id: 'thapro-chopsuey',
+        title: 'Seasonal Chop Suey Deal Poster',
+        client: 'Thapro Flames',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Melbourne, AU',
+        format: '4:5 Meta Feed Ad',
+        img: 'assets/02-ed6ddf2363.jpg',
+        desc: 'Christmas & New Year promotional menu poster for a Melbourne Sri Lankan restaurant, designed to highlight the $34 deal for two with clear offer hierarchy and festive visual framing.',
+        notes: ['High-contrast festive red tabletop layout', 'Includes offer breakdown, address & holiday hours']
+      },
+      {
+        id: 'thapro-roti',
+        title: 'Godamba Roti Street-Food Ad',
+        client: 'Thapro Flames',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Melbourne, AU',
+        format: '4:5 Meta Feed Ad',
+        img: 'assets/03-a78075505a.jpg',
+        desc: 'Melbourne skyline hero composite showcasing authentic Colombo street-food Godamba Roti combo ($24.50) with Uber Eats and DoorDash delivery trust cues.',
+        notes: ['Localized Melbourne skyline visual hook', 'Dual callout for dine-in and delivery apps']
+      },
+      {
+        id: 'serendib-delivery',
+        title: 'Islandwide Flower Delivery Campaign',
+        client: 'Serendib Petals',
+        category: 'brand',
+        categoryLabel: 'Product & Brand',
+        market: 'Sri Lanka',
+        format: '4:5 Meta Feed Creative',
+        img: 'assets/serendib-delivery-creative.jpg',
+        desc: 'Delivery campaign creative showcasing a bouquet handover, original Serendib branding and a WhatsApp order call to action. Extracted from the supplied Canva preview.',
+        notes: ['Original campaign artwork without editor interface', 'Lifestyle visual and prominent delivery message']
+      },
+      {
+        id: 'prasad-grade05-new',
+        title: 'Grade 05 Scholarship Class Campaign',
+        client: 'Prasad Sir',
+        category: 'education',
+        categoryLabel: 'Education',
+        market: 'Sri Lanka',
+        format: '4:5 Static Creative',
+        img: 'assets/prasad-grade05-creative.webp',
+        desc: 'Original Grade 05 creative supplied by the client, communicating concept learning, problem solving and paper practice with a classroom-led visual.',
+        notes: ['Education-focused creative', 'Clear headline and warm classroom imagery']
+      },
+      {
+        id: 'kusal-ict',
+        title: 'O/L ICT Multi-Town Class Schedule',
+        client: 'Kusal Kasturiarachchi (A+ Academy)',
+        category: 'education',
+        categoryLabel: 'Education',
+        market: 'Sri Lanka',
+        format: '1:1 Square Feed Post',
+        img: 'assets/06-e8aad3486a.jpg',
+        desc: 'Modern studio-portrait creative organizing 5 town timetables (Keppetipola, Himbiliyagahamaditta, Bandarawela, Boralanda, Welimada) into color-coded date pills for quick parent/student scanning.',
+        notes: ['Clean dark portrait composition', 'Instant date & venue scannability']
+      },
+      {
+        id: 'mass-lava',
+        title: 'Lava F1 Green Chilli Seed Poster',
+        client: 'MASS Agriculture',
+        category: 'agri',
+        categoryLabel: 'Agri & Retail',
+        market: 'Sri Lanka',
+        format: '4:5 Product Ad',
+        img: 'assets/07-458d151d57.jpg',
+        desc: 'High-impact product poster emphasizing 90% minimum germination rate alongside real packshot and dramatic green chilli photography tailored for Sri Lankan farmers.',
+        notes: ['Bold Sinhala hook + numeric trust proof (90%)', 'Clean packshot & crop hero balance']
+      },
+      {
+        id: 'mass-yodha',
+        title: 'Yodha KEX 644 F1 Carrot Seeds',
+        client: 'MASS Agriculture',
+        category: 'agri',
+        categoryLabel: 'Agri & Retail',
+        market: 'Sri Lanka',
+        format: '4:5 Product Ad',
+        img: 'assets/08-7c1cf8b3d8.jpg',
+        desc: 'Upcountry highland morning scene product creative positioning Yodha F1 carrot seeds with fresh harvest cues and prominent Sinhala variety labeling.',
+        notes: ['Authentic upcountry agricultural backdrop', 'Strong typographic focus on product name']
+      },
+      {
+        id: 'noir-hiring',
+        title: 'Minimalist Recruitment Ad Poster',
+        client: 'Noir Restaurant & Lounge',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Sri Lanka',
+        format: '4:5 Meta Feed Ad',
+        img: 'assets/09-793f7bc7bc.jpg',
+        desc: 'Sleek editorial dark-grain hiring creative listing open hospitality roles with bold "HIRING" typography and direct application numbers.',
+        notes: ['Brand-matched dark monochrome aesthetic', 'Minimal clutter for instant role scanning']
+      },
+      {
+        id: 'hoc-kottu',
+        title: 'Chicken Koththu Organic Menu Post',
+        client: 'House of Ceylon',
+        category: 'food',
+        categoryLabel: 'Food & Hospitality',
+        market: 'Melbourne, AU',
+        format: '4:5 Organic Post',
+        img: 'assets/10-7a4c7d144a.jpg',
+        desc: 'Top-down food showcase created for House of Ceylon (Oakleigh VIC) featuring warm spice-gradient backdrop, pricing callout ($16.50), and Uber Eats / Menulog / DoorDash bar.',
+        notes: ['From Google Drive Organic Samples collection', 'Consistent branded footer template']
+      }
+    ];
+
+    const PROJECT_ITEMS = [{"title": "Coffee product showcase", "client": "Uva Mountain Coffee", "category": "Creative designs", "img": "assets/project-design-54.jpg", "desc": "Coffee & Product — original ad/post design.", "market": "Sri Lanka", "meta": [["Format", "Coffee & Product"]]}, {"title": "40 years of customer trust", "client": "AW Fish Market", "category": "Creative designs", "img": "assets/project-new-16.webp", "desc": "Original promotional creative supplied by the Otter &amp; Co. team.", "market": "Sri Lanka", "meta": [["Format", "Retail & Services"]]}, {"title": "All-you-can-eat restaurant promotion", "client": "House of Ceylon", "category": "Creative designs", "img": "assets/project-new-37.webp", "desc": "Original promotional creative supplied by the Otter &amp; Co. team.", "market": "Melbourne, AU", "meta": [["Format", "Food & Hospitality"]]}, {"title": "YANA BC three-hour event poster", "client": "Flamingo", "category": "Creative designs", "img": "assets/project-design-65.jpg", "desc": "Events — original ad/post design.", "market": "Sri Lanka", "meta": [["Format", "Events"]]}, {"title": "Driving school branch promotion", "client": "Sagarika Driving School", "category": "Creative designs", "img": "assets/project-new-38.webp", "desc": "Original promotional creative supplied by the Otter &amp; Co. team.", "market": "Sri Lanka", "meta": [["Format", "Retail & Services"]]}, {"title": "Take a break — coffee visual", "client": "Uva Mountain Coffee", "category": "Creative designs", "img": "assets/project-design-57.jpg", "desc": "Coffee & Product — original ad/post design.", "market": "Sri Lanka", "meta": [["Format", "Coffee & Product"]]}, {"title": "2027 Grade 4–5 scholarship class", "client": "Prasad Sir", "category": "Creative designs", "img": "assets/project-new-14.webp", "desc": "Original promotional creative supplied by the Otter &amp; Co. team.", "market": "Sri Lanka", "meta": [["Format", "Education"]]}, {"title": "Breaking news dinner buffet", "client": "House of Ceylon", "category": "Creative designs", "img": "assets/project-design-69.jpg", "desc": "Food & Hospitality — original ad/post design.", "market": "Melbourne, AU", "meta": [["Format", "Food & Hospitality"]]}, {"title": "Cheese koththu promotion", "client": "House of Ceylon", "category": "Creative designs", "img": "assets/project-design-43.jpg", "desc": "Food & Hospitality — original ad/post design.", "market": "Melbourne, AU", "meta": [["Format", "Food & Hospitality"]]}, {"title": "Rice & curry lunch buffet", "client": "House of Ceylon", "category": "Creative designs", "img": "assets/project-design-60.jpg", "desc": "Food & Hospitality — original ad/post design.", "market": "Melbourne, AU", "meta": [["Format", "Food & Hospitality"]]}, {"title": "Event thank-you creative", "client": "Flamingo", "category": "Creative designs", "img": "assets/project-design-73.jpg", "desc": "Events — original ad/post design.", "market": "Sri Lanka", "meta": [["Format", "Events"]]}, {"title": "Arabica premium coffee beans", "client": "Uva Mountain Coffee", "category": "Creative designs", "img": "assets/project-design-46.jpg", "desc": "Coffee & Product — original ad/post design.", "market": "Sri Lanka", "meta": [["Format", "Coffee & Product"]]}, {"title": "Dinner buffet promotion", "client": "House of Ceylon", "category": "Creative designs", "img": "assets/project-design-55.jpg", "desc": "Food & Hospitality — original ad/post design.", "market": "Melbourne, AU", "meta": [["Format", "Food & Hospitality"]]}, {"title": "Private Event — Brand Announcement", "client": "Noir Restaurant & Lounge", "category": "Client project work", "img": "assets/noir-private-event-announcement.webp", "desc": "Archived organic communication design for a private event on 5 December 2026. Displayed as a historic portfolio example, not a current announcement or paid campaign result.", "market": "Sri Lanka", "meta": [["Format", "Historic announcement design"]]}, {"title": "Event ticket promotion", "client": "Flamingo", "category": "Client project work", "img": "assets/project-client-13.jpg", "desc": "Organic content, branding or campaign asset from the client project archive.", "market": "Sri Lanka", "meta": [["Format", "Portfolio image"]]}, {"title": "Roof tile creative", "client": "Siwilima", "category": "Client project work", "img": "assets/project-client-32.jpg", "desc": "Organic content, branding or campaign asset from the client project archive.", "market": "Sri Lanka", "meta": [["Format", "Portfolio image"]]}, {"title": "Buffet launch post", "client": "House of Ceylon", "category": "Client project work", "img": "assets/project-hoc-2.jpg", "desc": "Organic restaurant content from the project PDF.", "market": "Melbourne, AU", "meta": [["Format", "Organic post"]]}, {"title": "Fried rice delivery post", "client": "House of Ceylon", "category": "Client project work", "img": "assets/project-hoc-6.jpg", "desc": "Organic restaurant content from the project PDF.", "market": "Melbourne, AU", "meta": [["Format", "Organic post"]]}, {"title": "Unlimited buffet post", "client": "House of Ceylon", "category": "Client project work", "img": "assets/project-hoc-10.jpg", "desc": "Organic restaurant content from the project PDF.", "market": "Melbourne, AU", "meta": [["Format", "Organic post"]]}];
+    const MASS_ITEMS = [{"title": "Farmer story — carrot seed", "client": "MASS Agriculture", "category": "Video concept", "img": "assets/mass-carrot-farmer-concept.webp", "desc": "Cinematic concept still for a farmer-led product story. The supplied image is a mock video preview, not a playable reel or evidence of campaign results.", "market": "Sri Lanka", "meta": [["Format", "Concept still · 9:16 preview"]]}, {"title": "LAVA F1 — presenter explainer", "client": "MASS Agriculture", "category": "Video concept", "img": "assets/mass-lava-presenter-concept.webp", "desc": "Presenter-led seed product explainer concept. The supplied image is a mock video preview, not a playable reel or evidence of campaign results.", "market": "Sri Lanka", "meta": [["Format", "Concept still · 9:16 preview"]]}];
+    const TUTOR_ITEMS = [{"title": "Grade Guarantee", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-1.jpg", "desc": "Results-led accountability: the headline leads with the target grade guarantee; the offer is extra tutoring hours if the target is missed.", "market": "East London, UK", "meta": [["Format", "Static creative"]]}, {"title": "Personalised Learning", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-2.jpg", "desc": "Gap-focused approach: tutoring is personalised around learning gaps and backed by the grade guarantee.", "market": "East London, UK", "meta": [["Format", "Static creative"]]}, {"title": "Parent Visibility", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-3.jpg", "desc": "Progress-led approach: parent updates make the learning journey visible.", "market": "East London, UK", "meta": [["Format", "Static creative"]]}, {"title": "Grade Guarantee — Video 01", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-4.jpg", "desc": "Accountability-led video concept explaining the learning approach and the guarantee. Not a finished video or a performance result.", "market": "East London, UK", "meta": [["Format", "Video storyboard"]]}, {"title": "Personalised Learning — Video 02", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-5.jpg", "desc": "Gap-focused video concept addressing different student needs. Not a finished video or a performance result.", "market": "East London, UK", "meta": [["Format", "Video storyboard"]]}];
+    // Meta Ads Manager results from supplied campaign screenshots
+    const AD_RESULTS = [{"id": "cold", "client": "Meta campaign", "campaign": "Conversion-Cold Campaign", "metricBig": "357", "metricLabel": "Messaging conversations started", "stats": [["Cost / Conversation", "LKR 22.00"], ["Spend", "LKR 7,854.59"]], "img": "assets/high-performing-cold.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 2). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 2"}, {"id": "prasad", "client": "Prasad Sir", "campaign": "Conversion Campaign", "metricBig": "498", "metricLabel": "Messaging conversations started", "stats": [["Cost / Conversation", "LKR 31.36"], ["Spend", "LKR 15,619.10"]], "img": "assets/high-performing-prasad.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 7). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 7"}, {"id": "roofing", "client": "Siwilima", "campaign": "ROOFING Campaign", "metricBig": "391", "metricLabel": "Messaging conversations started", "stats": [["Cost / Conversation", "LKR 67.62"], ["Spend", "LKR 26,441.29"]], "img": "assets/high-performing-roofing.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 3). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 3"}, {"id": "book", "client": "Brain Vibration", "campaign": "BOOK CONVERSION", "metricBig": "189", "metricLabel": "Messaging conversations started", "stats": [["Cost / Conversation", "LKR 28.26"], ["Spend", "LKR 5,341.30"]], "img": "assets/high-performing-book.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 6). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 6"}, {"id": "reach", "client": "Meta campaign", "campaign": "Engagement Campaign", "metricBig": "187,495", "metricLabel": "Reach", "stats": [["Post engagements", "12,840"], ["Page engagements", "13,038"]], "img": "assets/high-performing-reach.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 1). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 1"}, {"id": "cold-eng", "client": "Brain Vibration", "campaign": "Cold Engagement Campaign", "metricBig": "9,427", "metricLabel": "Post engagements", "stats": [["Cost / Engagement", "LKR 0.51"], ["Spend", "LKR 4,781.39"]], "img": "assets/high-performing-cold-eng.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 6). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 6"}, {"id": "engagement", "client": "Brain Vibration", "campaign": "Engagement Campaign", "metricBig": "6,980", "metricLabel": "Post engagements", "stats": [["Cost / Engagement", "LKR 0.88"], ["Spend", "LKR 6,148.64"]], "img": "assets/high-performing-engagement.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 9). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 9"}, {"id": "hoc", "client": "House of Ceylon", "campaign": "Cold-Engagement", "metricBig": "2,925", "metricLabel": "Post engagements", "stats": [["Cost / Engagement", "LKR 7.52"], ["Spend", "LKR 21,987.26"]], "img": "assets/high-performing-hoc.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 5). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 5"}, {"id": "final-kal", "client": "Siwilima", "campaign": "final kal Campaign", "metricBig": "69", "metricLabel": "Messaging conversations started", "stats": [["Cost / Conversation", "LKR 107.19"], ["Spend", "LKR 7,396.05"]], "img": "assets/high-performing-final-kal.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 3). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 3"}, {"id": "kalapitiya", "client": "Siwilima", "campaign": "Kalapitiya Campaign", "metricBig": "38", "metricLabel": "Messaging conversations started", "stats": [["Cost / Conversation", "LKR 154.77"], ["Spend", "LKR 5,881.21"]], "img": "assets/high-performing-kalapitiya.jpg", "desc": "Historical Meta Ads Manager screenshot from Sample Paid.pdf (page 8). The campaign is marked High performing in the source. Figures are shown as reported, not a guarantee of future results.", "source": "Sample Paid.pdf · p. 8"}];
+
+    // Playable Video Reels & Motion Ads (previews and full-length web-optimized videos)
+    const VIDEO_SAMPLES = [
+      {
+        id: 'vid-noir',
+        title: 'Crafted in Fire — Kitchen Meta Ad',
+        client: 'Noir Restaurant & Lounge',
+        format: '9:16 Reels Ad',
+        duration: '0:24 full · 0:12 preview',
+        market: 'Sri Lanka',
+        poster: 'assets/20-74a93da266.jpg',
+        video: 'assets/21-8e3f4230c8.mp4',
+        desc: 'Cinematic vertical restaurant Meta Ad showcasing sizzling wok prep, signature logo reveal, and moody fine-dining typography built for Instagram Reels & Facebook Feeds.',
+        notes: ['High-retention kitchen action hook', 'Brand-aligned dark dining visual grade']
+      },
+      {
+        id: 'vid-pizza',
+        title: 'Fresh Baked Pizza Promo Reel',
+        client: 'Pizza Gallery (Welimada)',
+        format: '9:16 4K Reels Ad',
+        duration: '0:15 full · 0:12 preview',
+        market: 'Sri Lanka',
+        poster: 'assets/22-026dfcac32.jpg',
+        video: 'assets/23-c960a4bd50.mp4',
+        desc: 'Appetite-first 4K vertical promo reel featuring close-up oven textures, logo stamp, and direct Welimada contact numbers for fast WhatsApp & phone orders.',
+        notes: ['Macro food close-up opening hook', 'Clear on-screen handle & hotline']
+      },
+      {
+        id: 'vid-serendib',
+        title: 'Wrapped with Love — Brand Reel',
+        client: 'Serendib Petals',
+        format: '9:16 Delivery Reel',
+        duration: '0:28 full · 0:12 preview',
+        market: 'Sri Lanka',
+        poster: 'assets/24-af73ee9bf8.jpg',
+        video: 'assets/25-4dc7a0dddb.mp4',
+        desc: 'Warm gifting-focused vertical story reel crafted for Serendib Petals combining emotional doorstep delivery vibes with clean branded pink/white typography.',
+        notes: ['Storytelling gifting sequence', 'Designed for mobile-first Reels viewing']
+      },
+      {
+        id: 'vid-thapro',
+        title: 'Chop Suey Deal Motion Poster',
+        client: 'Thapro Flames',
+        format: '1:1 Motion Ad',
+        duration: '0:16 full · 0:12 preview',
+        market: 'Melbourne, AU',
+        poster: 'assets/26-941ad65a4f.jpg',
+        video: 'assets/27-dae7076110.mp4',
+        desc: 'Animated festive menu deal video created for a Melbourne Sri Lankan restaurant — combining steam motion, bold $34 offer badges, and seasonal holiday details.',
+        notes: ['Eye-catching animated steam & typography', 'Tailored for Melbourne festive promo']
+      },
+      {
+        "id": "vid-noir-interiors",
+        "title": "Let the World Slow Down — Interior Showcase",
+        "client": "Noir Restaurant & Lounge",
+        "format": "9:16 Interior Reel",
+        "duration": "0:29 full video",
+        "clipLabel": "0:29 full",
+        "market": "Sri Lanka",
+        "poster": "assets/noir-interiors-poster.jpg",
+        "video": "assets/noir-interiors.mp4",
+        "desc": "A cinematic tour of Noir’s dining spaces, warm lighting and intimate interiors, ending with the brand’s invitation to enjoy the moment.",
+        "notes": [
+          "Atmospheric venue walkthrough",
+          "Warm cinematic hospitality visuals"
+        ]
+      },
+      {
+        "id": "vid-noir-chef-story",
+        "title": "Behind the Kitchen — Chef Story",
+        "client": "Noir Restaurant & Lounge",
+        "format": "9:16 Interview Reel",
+        "duration": "1:45 full video",
+        "clipLabel": "1:45 full",
+        "market": "Sri Lanka",
+        "poster": "assets/noir-chef-interview-poster.jpg",
+        "video": "assets/noir-chef-interview.mp4",
+        "desc": "A behind-the-scenes interview intercut with kitchen preparation and food visuals, presenting the people and story behind Noir.",
+        "notes": [
+          "Interview-led storytelling",
+          "Kitchen B-roll and bilingual subtitles"
+        ]
+      },
+      {
+        "id": "vid-noir-presenter",
+        "title": "Experience Noir — Presenter-Led Restaurant Tour",
+        "client": "Noir Restaurant & Lounge",
+        "format": "9:16 Presenter Reel",
+        "duration": "1:11 full video",
+        "clipLabel": "1:11 full",
+        "market": "Sri Lanka",
+        "poster": "assets/noir-presenter-tour-poster.jpg",
+        "video": "assets/noir-presenter-tour.mp4",
+        "desc": "A presenter-led restaurant experience highlighting Noir’s spaces, menu and dining atmosphere through a series of lifestyle and food shots.",
+        "notes": [
+          "Presenter-led venue experience",
+          "Interior, menu and food showcase"
+        ]
+      }
+    ];
+
+    let activeFilter = 'all';
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      const items = activeFilter === 'all' ? PORTFOLIO : PORTFOLIO.filter(p => p.category === activeFilter);
+      grid.innerHTML = items.map((item, idx) => `
+        <button type="button" data-p-id="${item.id}" class="portfolio-card text-left group bg-white rounded-2xl border border-slate-200/90 overflow-hidden card-hover flex flex-col">
+          <div class="img-frame relative aspect-[4/5] w-full bg-slate-50 overflow-hidden">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-contain" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <span class="text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                View Details
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="p-4.5 flex-1 flex flex-col justify-between px-5 py-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-1">${item.categoryLabel}</div>
+              <h3 class="font-bold text-slate-950 text-base leading-snug">${item.title}</h3>
+              <p class="text-xs font-medium text-slate-500 mt-0.5">${item.client}</p>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+              <span>${item.format}</span>
+              <span class="text-slate-800 group-hover:text-pink-600 transition">Inspect →</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.portfolio-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const list = activeFilter === 'all' ? PORTFOLIO : PORTFOLIO.filter(p => p.category === activeFilter);
+          const idx = list.findIndex(x => x.id === btn.dataset.pId);
+          openLightbox(list.map(x => ({
+            img: x.img,
+            title: x.title,
+            client: x.client,
+            category: x.categoryLabel,
+            market: x.market,
+            desc: x.desc,
+            meta: [
+              ['Format', x.format],
+              ['Focus', x.notes[0]],
+              ['Highlight', x.notes[1]]
+            ]
+          })), idx);
+        });
+      });
+    }
+
+    function renderResults() {
+      const grid = document.getElementById('resultsGrid');
+      grid.innerHTML = AD_RESULTS.map((r, idx) => `
+        <button type="button" data-r-idx="${idx}" class="result-card text-left bg-white rounded-2xl border border-slate-200 p-5 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600">${r.client}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">High performing</span>
+            </div>
+            <div class="text-3xl font-extrabold text-slate-950 tracking-tight">${r.metricBig}</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">${r.metricLabel}</div>
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5">
+              ${r.stats.map(([k, v]) => `
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-500">${k}</span>
+                  <span class="font-semibold text-slate-900">${v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+            <img src="${r.img}" alt="Original Meta Ads Manager screenshot: ${r.campaign}" loading="lazy" class="w-full h-[145px] object-contain bg-slate-50" />
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2 text-xs font-semibold text-blue-600">
+            <span class="truncate">${r.campaign}</span>
+            <span class="shrink-0">View proof →</span>
+          </div>
+          <span class="text-[11px] text-slate-400 mt-2">${r.source}</span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.result-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.rIdx);
+          openLightbox(AD_RESULTS.map(r => ({
+            img: r.img,
+            title: r.campaign,
+            client: r.client,
+            category: 'Meta Ads Proof',
+            market: r.source,
+            desc: r.desc,
+            meta: [[r.metricLabel, r.metricBig], ...r.stats]
+          })), idx);
+        });
+      });
+    }
+
+    function openLightbox(items, index) {
+      lightboxItems = items;
+      lightboxIndex = index;
+      updateLightbox();
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+
+    function renderVideos() {
+      const grid = document.getElementById('videosGrid');
+      grid.innerHTML = VIDEO_SAMPLES.map((v, idx) => `
+        <button type="button" data-v-idx="${idx}" class="video-card text-left group bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden card-hover flex flex-col">
+          <div class="relative aspect-[9/12] w-full bg-black overflow-hidden">
+            <img src="${v.poster}" alt="${v.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-slate-950/80 border border-white/15 text-[10px] font-bold text-white backdrop-blur-sm">${v.format}</span>
+            </div>
+            <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-semibold text-slate-200">
+              ${v.market}
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-14 h-14 rounded-full brand-gradient text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-medium text-slate-200">
+              <span class="inline-flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
+                Play with sound
+              </span>
+              <span class="text-slate-300">${v.clipLabel || '0:12 clip'}</span>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-pink-400 mb-1">${v.client}</div>
+              <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${v.title}</h3>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+              <span>${v.duration}</span>
+              <span class="text-white group-hover:text-pink-400 transition">Watch →</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.video-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.vIdx);
+          openLightbox(VIDEO_SAMPLES.map(v => ({
+            type: 'video',
+            img: v.poster,
+            video: v.video,
+            title: v.title,
+            client: v.client,
+            category: 'Video Ad / Reel',
+            market: v.market,
+            desc: v.desc,
+            meta: [
+              ['Format', v.format],
+              ['Duration', v.duration],
+              ['Hook', v.notes[0]],
+              ['Style', v.notes[1]]
+            ]
+          })), idx);
+        });
+      });
+    }
+
+    function updateLightbox() {
+      const it = lightboxItems[lightboxIndex];
+      const imgEl = document.getElementById('lbImg');
+      const vidEl = document.getElementById('lbVideo');
+      try { vidEl.pause(); } catch (_) {}
+      if (it.type === 'video' && it.video) {
+        imgEl.classList.add('hidden');
+        vidEl.classList.remove('hidden');
+        vidEl.poster = it.img || '';
+        vidEl.src = it.video;
+        vidEl.currentTime = 0;
+        vidEl.play().catch(() => {});
+      } else {
+        vidEl.classList.add('hidden');
+        vidEl.removeAttribute('src');
+        imgEl.classList.remove('hidden');
+        imgEl.src = it.img;
+        imgEl.alt = it.title;
+      }
+      document.getElementById('lbCategory').textContent = it.category;
+      document.getElementById('lbMarket').textContent = it.market;
+      document.getElementById('lbTitle').textContent = it.title;
+      document.getElementById('lbClient').textContent = it.client;
+      document.getElementById('lbDesc').textContent = it.desc;
+      document.getElementById('lbMeta').innerHTML = it.meta.map(([k, v]) => `
+        <div class="flex items-start justify-between gap-3">
+          <span class="text-slate-500 shrink-0">${k}</span>
+          <span class="font-semibold text-slate-900 text-right">${v}</span>
+        </div>
+      `).join('');
+    }
+
+    function closeLightbox() {
+      const vidEl = document.getElementById('lbVideo');
+      if (vidEl) { try { vidEl.pause(); } catch (_) {} vidEl.removeAttribute('src'); vidEl.classList.add('hidden'); }
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openBriefModal(presetNote = '', serviceChoice = 'Not decided') {
+      closeLightbox();
+      const modal = document.getElementById('briefModal');
+      if (presetNote) document.getElementById('bNotes').value = presetNote;
+      document.getElementById('bService').value = serviceChoice;
+      document.getElementById('briefPreviewWrap').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBriefModal() {
+      const modal = document.getElementById('briefModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Event bindings
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPortfolio();
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+      updateLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+      updateLightbox();
+    });
+    document.getElementById('lbStartBtn').addEventListener('click', () => {
+      const cur = lightboxItems[lightboxIndex];
+      openBriefModal(`Liked the "${cur.title}" (${cur.client}) style.`);
+    });
+
+    ['openBriefBtn', 'heroBriefBtn', 'footerBriefBtn', 'processBriefBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => openBriefModal());
+    });
+    document.getElementById('briefClose').addEventListener('click', closeBriefModal);
+    document.getElementById('briefModal').addEventListener('click', (e) => {
+      if (e.target.id === 'briefModal') closeBriefModal();
+    });
+
+    document.getElementById('briefForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const cat = document.getElementById('bCat').value;
+      const goal = document.getElementById('bGoal').value;
+      const lang = document.getElementById('bLang').value;
+      const loc = document.getElementById('bLoc').value.trim() || 'Not specified';
+      const notes = document.getElementById('bNotes').value.trim() || 'None';
+
+      const msg = [
+        `Hi Otter & Co.! I'd like to discuss a digital marketing project.`,
+        `• Service: ${document.getElementById("bService").value}`,
+        `• Business: ${name}`,
+        `• Category: ${cat}`,
+        `• Main Goal: ${goal}`,
+        `• Language: ${lang}`,
+        `• Target Area: ${loc}`,
+        `• Page / website: ${document.getElementById("bPage").value.trim() || "Not specified"}`,
+        `• Product / offer: ${document.getElementById("bOffer").value.trim() || "Not specified"}`,
+        `• Meta ad budget: ${document.getElementById("bBudget").value.trim() || "To discuss"}`,
+        `• Campaign duration: ${document.getElementById("bDuration").value.trim() || "To discuss"}`,
+        `• Notes: ${notes}`
+      ].join('\n');
+
+      document.getElementById('briefPreview').textContent = msg;
+      document.getElementById('briefPreviewWrap').classList.remove('hidden');
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(msg);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          copied = true;
+        } catch (_) {}
+      }
+      showToast(copied ? 'Brief copied to clipboard!' : 'Brief generated below — copy and send!');
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Keyboard shortcuts for Lightbox / Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeBriefModal();
+      } else if (!document.getElementById('lightbox').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') {
+          lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+          updateLightbox();
+        } else if (e.key === 'ArrowRight') {
+          lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+          updateLightbox();
+        }
+      }
+    });
+
+
+    let projectFilter = 'Creative designs', projectLimit = 8;
+    function renderGallery(id, items, limit = items.length) {
+      const grid = document.getElementById(id);
+      grid.innerHTML = items.slice(0,limit).map((x,i) => `
+        <button type="button" data-gallery-index="${i}" class="gallery-card text-left rounded-2xl border border-slate-200 bg-white overflow-hidden card-hover">
+          <div class="${id === 'massGrid' ? 'aspect-[9/16]' : 'aspect-[4/5]'} bg-slate-100 overflow-hidden img-frame">
+            <img class="w-full h-full object-contain" loading="lazy" src="${x.img}" alt="${x.title}" />
+          </div>
+          <div class="p-3 sm:p-4"><p class="text-xs font-semibold text-blue-600">${x.client}</p><h3 class="text-sm font-bold mt-1 leading-snug">${x.title}</h3><p class="text-xs text-slate-500 mt-1">${x.meta[0][1]}</p></div>
+        </button>`).join('');
+      grid.querySelectorAll('[data-gallery-index]').forEach(btn => btn.addEventListener('click',() => openLightbox(items, Number(btn.dataset.galleryIndex))));
+    }
+    function renderProjects(){
+      const items = PROJECT_ITEMS.filter(x => x.category === projectFilter);
+      renderGallery('projectGrid',items,projectLimit);
+      document.getElementById('showProjects').classList.toggle('hidden',projectLimit>=items.length);
+    }
+    document.querySelectorAll('.project-filter').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.project-filter').forEach(x=>x.classList.toggle('active', x===btn));
+      projectFilter=btn.dataset.projectFilter;projectLimit=8;renderProjects();
+    }));
+    document.getElementById('showProjects').addEventListener('click',()=>{projectLimit+=8;renderProjects();});
+    renderProjects();
+    renderGallery('tutorGrid',TUTOR_ITEMS);
+    renderGallery('massGrid',MASS_ITEMS);
+    // Init
+    renderPortfolio();
+    renderVideos();
+    renderResults();
+  </script>
+</body>
+</html>
