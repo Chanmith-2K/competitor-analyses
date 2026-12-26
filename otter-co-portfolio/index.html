@@ -131,6 +131,22 @@
     #portfolioGrid .card-hover:hover,#projectGrid .gallery-card:hover {box-shadow:0 16px 28px -22px #17171740;}
     @media(max-width:640px) { .hero-art{gap:8px;} .hero-art .art-stack{gap:8px;} .otter-insight summary {gap:10px;} .plan-counts div {padding:13px 8px;} }
     @media(prefers-reduced-motion:reduce) {html{scroll-behavior:auto!important;} *{transition:none!important;}}
+  
+    .otter-masthead {padding:clamp(52px,7vw,96px) 0 clamp(40px,5vw,68px);background:#f7f7f3;}
+    .masthead-title {font-weight:700;letter-spacing:-.065em;font-size:clamp(2.5rem,6.1vw,5.4rem);line-height:1.055;color:#171717;}
+    .masthead-title span {color:#555a55;}
+    .masthead-lead {max-width:660px;margin:22px auto 0;font-size:clamp(.95rem,1.6vw,1.08rem);line-height:1.85;color:#50534f;}
+    .masthead-proof {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:720px;margin:36px auto 0;padding-top:22px;border-top:1px solid #d9d9d2;}
+    .masthead-proof strong {display:block;font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:700;letter-spacing:-.045em;}
+    .masthead-proof span {display:block;font-size:.7rem;line-height:1.4;color:#555a55;margin-top:4px;}
+    .featured-tutor {padding-block:clamp(44px,6vw,80px);background:#fff;}
+    #tutorGrid .gallery-card {border-radius:8px;box-shadow:none;border-color:#e4e4df;}
+    #tutorGrid .gallery-card .img-frame {aspect-ratio:4/5;background:#f4f4f0;}
+    #tutorGrid .gallery-card img {object-fit:contain;}
+    #noirGrid .video-card {background:#222422;border:1px solid #343633;border-radius:12px;}
+    #noirGrid .video-card .relative {aspect-ratio:4/5;}
+    #noirGrid .video-card:hover {box-shadow:0 15px 30px -15px #0007;}
+    @media(max-width:640px) {.masthead-proof{gap:10px;}.masthead-proof span{font-size:.64rem;}}
   </style>
 </head>
 <body class="antialiased selection:bg-blue-100 selection:text-blue-900">
@@ -141,7 +157,7 @@
       <a href="#top" class="flex items-center shrink-0" aria-label="Otter &amp; Co. home">
         <img src="otter-logo.svg" alt="" class="h-8 sm:h-9 w-auto object-contain mr-2" /><span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950">Otter &amp; Co.</span>
       </a>
-      <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-neutral-700"><a href="#services" class="hover:text-black transition">Services</a><a href="#work" class="hover:text-black transition">Portfolio</a><a href="#videos" class="hover:text-black transition">Videos</a><a href="#results" class="hover:text-black transition">Results</a><a href="#packages" class="hover:text-black transition">Packages</a><a href="#insights" class="hover:text-black transition">Insights</a><a href="#process" class="hover:text-black transition">Process</a></nav>
+      <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-neutral-700"><a href="#services" class="hover:text-black transition">Services</a><a href="#tutorbase" class="hover:text-black transition">Featured</a><a href="#work" class="hover:text-black transition">Portfolio</a><a href="#noir" class="hover:text-black transition">Films</a><a href="#results" class="hover:text-black transition">Results</a><a href="#packages" class="hover:text-black transition">Packages</a><a href="#insights" class="hover:text-black transition">Insights</a><a href="#process" class="hover:text-black transition">Process</a></nav>
       <div class="flex items-center gap-2.5">
         <button id="openBriefBtn" class="brand-gradient text-white text-sm font-semibold px-4 sm:px-5 py-2 rounded-full shadow-sm hover:opacity-95 transition whitespace-nowrap">
           Start a Project
@@ -154,35 +170,46 @@
       </div>
     </div>
     <!-- Mobile Drawer -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-medium text-slate-700"><a href="#services" class="block py-2 hover:text-black">Services</a><a href="#work" class="block py-2 hover:text-black">Portfolio</a><a href="#projects" class="block py-2 hover:text-black">Project Gallery</a><a href="#videos" class="block py-2 hover:text-black">Videos</a><a href="#results" class="block py-2 hover:text-black">Results</a><a href="#packages" class="block py-2 hover:text-black">Monthly Packages</a><a href="#insights" class="block py-2 hover:text-black">Insights</a><a href="#process" class="block py-2 hover:text-black">Process</a><a href="#faq" class="block py-2 hover:text-black">FAQ</a></div>
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-medium text-slate-700"><a href="#services" class="block py-2 hover:text-black">Services</a><a href="#tutorbase" class="block py-2 hover:text-black">Tutorbase</a><a href="#noir" class="block py-2 hover:text-black">Noir</a><a href="#work" class="block py-2 hover:text-black">Portfolio</a><a href="#projects" class="block py-2 hover:text-black">Project Gallery</a><a href="#videos" class="block py-2 hover:text-black">Videos</a><a href="#results" class="block py-2 hover:text-black">Results</a><a href="#packages" class="block py-2 hover:text-black">Monthly Packages</a><a href="#insights" class="block py-2 hover:text-black">Insights</a><a href="#process" class="block py-2 hover:text-black">Process</a><a href="#faq" class="block py-2 hover:text-black">FAQ</a></div>
   </header>
 
   <main id="top">
-    <section class="otter-hero otter-section border-b border-neutral-200">
-      <div class="otter-shell">
-        <div class="grid lg:grid-cols-[1.03fr_.97fr] gap-10 lg:gap-14 items-center">
-          <div>
-            <p class="otter-kicker text-neutral-500 mb-5">Strategy · Creative · Paid media</p>
-            <h1 class="otter-headline">Create with purpose.<br/><span class="text-neutral-500">Grow with strategy.</span></h1>
-            <p class="sinhala mt-6 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl">ඔබේ ව්‍යාපාරයට ගැළපෙන digital strategy, professional videos, creative designs සහ performance marketing. Research එකේ සිට campaign results දක්වා, එකම creative growth partner කෙනෙක්.</p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a href="#work" class="inline-flex items-center gap-3 rounded-full bg-neutral-950 text-white font-semibold px-6 py-3.5 text-sm hover:bg-neutral-700 transition">Explore our work <span aria-hidden="true">↗</span></a>
-              <button id="heroBriefBtn" class="rounded-full border border-neutral-400 bg-white px-6 py-3.5 font-semibold text-sm hover:bg-neutral-100 transition">Discuss your project</button>
-            </div>
-            <div class="mt-10 pt-7 border-t border-neutral-300 grid grid-cols-3 gap-4">
-              <div><p class="text-2xl sm:text-3xl font-bold tracking-tight">10</p><p class="text-xs text-neutral-600 mt-1">High-performing campaign records</p></div>
-              <div><p class="text-2xl sm:text-3xl font-bold tracking-tight">LKR 22</p><p class="text-xs text-neutral-600 mt-1">Historical cost per message¹</p></div>
-              <div><p class="text-2xl sm:text-3xl font-bold tracking-tight">SL · AU</p><p class="text-xs text-neutral-600 mt-1">Local &amp; Melbourne portfolio</p></div>
-            </div>
-            <p class="text-[10px] mt-3 text-neutral-500">¹ One documented campaign; outcomes vary. <a class="underline" href="#results">View campaign evidence</a>.</p>
-          </div>
-          <div class="hero-art" aria-label="Selected Otter &amp; Co. creative portfolio">
-            <div class="art-main"><img src="assets/serendib-delivery-creative.jpg" alt="Serendib Petals islandwide flower delivery creative" fetchpriority="high"/></div>
-            <div class="art-stack"><div><img src="assets/noir-interiors-poster.jpg" alt="Noir Restaurant interior video still"/></div><div><img src="assets/08-7c1cf8b3d8.jpg" alt="MASS Agriculture carrot seed campaign" style="object-position:center 62%"/></div></div>
-          </div>
+    <section class="otter-masthead border-b border-neutral-200">
+      <div class="otter-shell text-center">
+        <p class="otter-kicker text-neutral-500 mb-5">Digital marketing &amp; creative production</p>
+        <h1 class="masthead-title">Creative with purpose.<br/><span>Growth with strategy.</span></h1>
+        <p class="sinhala masthead-lead">ඔබේ ව්‍යාපාරයට ගැළපෙන research-led campaigns, premium video production සහ brand-aligned creative designs.</p>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a href="#tutorbase" class="inline-flex items-center gap-3 rounded-full bg-neutral-950 text-white font-semibold px-6 py-3.5 text-sm hover:bg-neutral-700 transition">Explore featured projects <span aria-hidden="true">↗</span></a>
+          <button id="heroBriefBtn" class="rounded-full border border-neutral-400 bg-white px-6 py-3.5 font-semibold text-sm hover:bg-neutral-100 transition">Discuss your project</button>
         </div>
+        <div class="masthead-proof">
+          <div><strong>10</strong><span>High-performing campaign records</span></div>
+          <div><strong>LKR 22</strong><span>Historical cost per message¹</span></div>
+          <div><strong>SL · AU · UK</strong><span>Local &amp; international portfolio</span></div>
+        </div>
+        <p class="text-[10px] text-neutral-500 mt-3">¹ One documented campaign; outcomes vary. <a href="#results" class="underline underline-offset-2">View campaign evidence</a>.</p>
       </div>
     </section>
+    <section id="tutorbase" class="featured-tutor">
+      <div class="otter-shell">
+        <div class="grid lg:grid-cols-[1fr_.9fr] gap-4 lg:gap-14 mb-8 items-end">
+          <div><p class="otter-kicker text-neutral-500 mb-3">Featured project · East London, UK</p><h2 class="otter-display">Tutorbase.<br/>Creative strategy for GCSE leads.</h2></div>
+          <div><p class="text-sm sm:text-base text-neutral-600 leading-relaxed">Three static creative concepts and two video storyboards, built around three distinct parent-focused messages: grade assurance, personalised learning and visible progress.</p><p class="mt-3 text-xs text-neutral-500">Creative strategy concepts, not reported campaign outcomes.</p></div>
+        </div>
+        <div id="tutorGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+    <section id="noir" class="otter-section otter-dark text-white">
+      <div class="otter-shell">
+        <div class="grid lg:grid-cols-[1fr_.9fr] gap-4 lg:gap-14 mb-8 items-end">
+          <div><p class="otter-kicker text-[#e4edb9] mb-3">Featured project · Sri Lanka · Hospitality</p><h2 class="otter-display">Noir Restaurant &amp; Lounge.<br/><span class="text-neutral-400">Stories worth experiencing.</span></h2></div>
+          <div><p class="text-sm sm:text-base text-neutral-300 leading-relaxed">Cinematic interiors, chef-led storytelling and presenter-led restaurant experiences. Three complete short-form productions showcasing the space, people and food behind the brand.</p><p class="mt-3 text-xs text-neutral-400">Select a film to watch its original full-length video.</p></div>
+        </div>
+        <div id="noirGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
     <section id="services" class="otter-section bg-white">
       <div class="otter-shell">
         <div class="grid lg:grid-cols-[.85fr_1.15fr] gap-10 items-start">
@@ -201,22 +228,22 @@
         <div class="max-w-3xl mb-10"><p class="otter-kicker text-neutral-500 mb-3">Monthly partnerships</p><h2 class="otter-display">Choose your monthly growth plan.</h2><p class="sinhala mt-4 text-neutral-600 leading-relaxed">Quality-first content, planned every month. ඔබේ business goals, campaign priorities සහ production requirements අනුව වැඩ පිළිවෙළ මුලින්ම එකඟ වෙමු.</p></div>
         <div class="grid md:grid-cols-2 gap-5">
           <article class="otter-plan">
-            <h3 class="text-xl font-bold">Essential</h3><p class="text-sm text-neutral-600 mt-2">A consistent, professional brand presence.</p>
+            <h3 class="text-xl font-bold">Essential</h3><p class="text-sm text-neutral-600 mt-2">Quality content and Meta campaign setup.</p>
             <div class="flex items-baseline gap-2 mt-7"><span class="text-sm font-semibold">LKR</span><strong class="plan-price">35,000</strong><span class="text-xs text-neutral-600">/ month</span></div>
-            <div class="plan-counts"><div><b>3</b><span>Short-form videos</span></div><div><b>3</b><span>Designed posts</span></div><div><b>6</b><span>Total assets</span></div></div>
-            <ul class="text-neutral-700 flex-1"><li>Monthly content strategy and calendar</li><li>Video concepts, scripts and editing</li><li>Brand-aligned static designs and captions</li><li>Audience and competitor overview</li><li>Monthly review of approved content and campaign activity</li></ul>
-            <button data-plan="Essential — LKR 35,000/month" class="plan-btn mt-6 w-full border border-neutral-900 rounded-full py-3.5 text-sm font-semibold hover:bg-neutral-100 transition">Discuss Essential plan ↗</button>
+            <div class="plan-counts"><div><b>2</b><span>Short-form videos</span></div><div><b>5</b><span>Designed posts</span></div><div><b>7</b><span>Total assets</span></div></div>
+            <ul class="text-neutral-700 flex-1"><li>Monthly content strategy and calendar</li><li>Video concepts, scripts and editing</li><li>Brand-aligned static designs and captions</li><li>Audience and competitor overview</li><li><strong>Meta Ads campaign setup &amp; launch</strong></li><li>Campaign performance review and monthly content review</li></ul>
+            <button data-plan="Essential — LKR 35,000/month · 2 videos + 5 posts + Meta campaign" class="plan-btn mt-6 w-full border border-neutral-900 rounded-full py-3.5 text-sm font-semibold hover:bg-neutral-100 transition">Discuss Essential plan ↗</button>
           </article>
           <article class="otter-plan otter-plan-featured">
-            <div class="flex justify-between items-start gap-2"><h3 class="text-xl font-bold">Growth</h3><span class="bg-[#e4edb9] text-[#222916] rounded-full px-3 py-1 text-[10px] font-semibold">More content</span></div>
-            <p class="text-sm text-neutral-300 mt-2">For brands ready to build momentum.</p>
+            <div class="flex justify-between items-start gap-2"><h3 class="text-xl font-bold">Growth</h3><span class="bg-[#e4edb9] text-[#222916] rounded-full px-3 py-1 text-[10px] font-semibold">Advanced campaigns</span></div>
+            <p class="text-sm text-neutral-300 mt-2">Higher content volume and advanced Meta campaigns.</p>
             <div class="flex items-baseline gap-2 mt-7"><span class="text-sm font-semibold">LKR</span><strong class="plan-price">50,000</strong><span class="text-xs text-neutral-300">/ month</span></div>
-            <div class="plan-counts"><div><b>4</b><span>Short-form videos</span></div><div><b>6</b><span>Designed posts</span></div><div><b>10</b><span>Total assets</span></div></div>
-            <ul class="text-neutral-100 flex-1"><li>Monthly research, strategy and content calendar</li><li>Expanded video and graphic creative production</li><li>Captions and content direction for awareness and conversion</li><li>Competitor and campaign performance review</li><li>Creative testing and paid-media optimisation plan as agreed</li></ul>
-            <button data-plan="Growth — LKR 50,000/month" class="plan-btn mt-6 w-full bg-[#e4edb9] text-neutral-900 rounded-full py-3.5 text-sm font-semibold hover:bg-white transition">Discuss Growth plan ↗</button>
+            <div class="plan-counts"><div><b>4</b><span>Short-form videos</span></div><div><b>8</b><span>Designed posts</span></div><div><b>12</b><span>Total assets</span></div></div>
+            <ul class="text-neutral-100 flex-1"><li>Monthly research, strategy and content calendar</li><li>Expanded video and graphic creative production</li><li>Captions and content direction for awareness and conversion</li><li><strong>Advanced Meta Ads campaign management</strong></li><li>Creative A/B testing, audience segmentation and optimisation</li><li>Retargeting where eligible, subject to available audience data</li><li>Monthly performance analysis and strategy review</li></ul>
+            <button data-plan="Growth — LKR 50,000/month · 4 videos + 8 posts + advanced Meta campaigns" class="plan-btn mt-6 w-full bg-[#e4edb9] text-neutral-900 rounded-full py-3.5 text-sm font-semibold hover:bg-white transition">Discuss Growth plan ↗</button>
           </article>
         </div>
-        <div class="mt-6 text-sm text-neutral-600 leading-relaxed border-t border-neutral-300 pt-5"><strong class="text-neutral-900">Scope &amp; ad spend:</strong> Advertising spend is separate. These counts are monthly content deliverables. Agree filming locations, shoot duration, presenter/talent, travel, revisions, publishing access and campaign management scope before starting. Additional production is quoted separately. No guaranteed sales or lead volume.</div>
+        <div class="mt-6 text-sm text-neutral-600 leading-relaxed border-t border-neutral-300 pt-5"><strong class="text-neutral-900">Scope &amp; ad spend:</strong> Advertising spend is separate. These counts are monthly content deliverables. Agree filming locations, shoot duration, presenter/talent, travel, revisions, publishing access and campaign objectives before starting. Basic and advanced Meta Ads services are included as described above; ad spend is paid separately. Additional production is quoted separately. No guaranteed sales or lead volume.</div>
       </div>
     </section>
 
@@ -338,17 +365,7 @@
         </div>
       </div>
     </section>
-    <section id="tutorbase" class="py-16 sm:py-20 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-3xl mb-8">
-          <p class="text-sm font-semibold text-neutral-700">Tutorbase · East London, UK</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">GCSE Lead Generation Creative Strategy</h2>
-          <p class="text-slate-600 mt-3">Three static creative concepts and two video storyboards, developed for a test targeting parents of GCSE students. The strategy centres on Tutorbase’s Grade Guarantee, personalised learning and parent visibility.</p>
-          <p class="text-sm text-slate-500 mt-2">Concept portfolio — not reported campaign performance.</p>
-        </div>
-        <div id="tutorGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
-      </div>
-    </section>
+
 
     <!-- Video Reels & Motion Ads -->
     <section id="videos" class="py-16 sm:py-22 otter-dark text-white border-t border-slate-800">
@@ -356,14 +373,14 @@
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
           <div>
             <p class="text-xs font-bold uppercase tracking-widest text-[#e4edb9] mb-2">Video Portfolio · Reels & Motion Ads</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Video Ads That Stop the Scroll</h2>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">More selected video work</h2>
             <p class="sinhala text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
-              අපි නිර්මාණය කළ Meta Reels, Motion Ads සහ Promo Videos වල playable previews පහළින් බලන්න. ඕනෑම video card එකක් click කරලා sound එක්ක play කරන්න.
+              Additional Meta Reels, motion ads and promotional videos. Select a film to view its preview.
             </p>
           </div>
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e4edb9] bg-white/10 border border-white/20 px-3 py-1.5 rounded-full self-start md:self-auto">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            7 Playable Videos
+            4 More Playable Videos
           </span>
         </div>
 
@@ -440,7 +457,7 @@
         <div class="space-y-3" id="faqList">
           <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
             <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base"><span>What counts as a monthly deliverable?</span><span class="faq-icon text-xl text-slate-400 transition-transform">+</span></button>
-            <div class="faq-body"><p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">Essential plan එකට videos 3ක් සහ static posts 3ක්. Growth plan එකට videos 4ක් සහ static posts 6ක්. Format, length, filming logistics, revisions සහ publish schedule එක project brief එකේ එකඟ වෙමු. Ad spend වෙනමයි.</p></div>
+            <div class="faq-body"><p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">Essential plan එකට videos 2ක් සහ static posts 5ක් සමඟ Meta campaign setup ඇතුළත්. Growth plan එකට videos 4ක් සහ static posts 8ක් සමඟ advanced Meta campaign management ඇතුළත්. Format, length, filming logistics, revisions සහ publish schedule එක project brief එකේ එකඟ වෙමු. Ad spend වෙනමයි.</p></div>
           </div>
           <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden">
             <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base"><span>What does the 24-hour campaign setup mean?</span><span class="faq-icon text-xl text-slate-400 transition-transform">+</span></button>
@@ -470,7 +487,7 @@
             </button>
             <div class="faq-body">
               <p class="sinhala px-6 pb-5 text-sm text-slate-600 leading-relaxed">
-                ඔව්, ඔබේ business එකට අවශ්‍ය නම් ongoing management, retargeting සහ optimisation සඳහා වෙනම strategy එකක් සැලසුම් කරන්න පුළුවන්. Scope එක සාකච්ඡා කර එකඟ වෙමු.
+                Growth plan එකට advanced campaign management, creative testing සහ optimisation ඇතුළත්. Retargeting සඳහා ප්‍රමාණවත් audience data අවශ්‍යයි. Essential plan එකට Meta campaign setup සහ launch ඇතුළත්.
               </p>
             </div>
           </div>
@@ -594,7 +611,7 @@
       <form id="briefForm" class="mt-5 space-y-4">
         <div><label for="bService" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Service interested in</label>
           <select id="bService" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-            <option value="Not decided">Help me choose</option><option>Essential — LKR 35,000/month</option><option>Growth — LKR 50,000/month</option><option>Digital marketing strategy</option><option>Meta Ads & performance marketing</option><option>Creative design & social content</option><option>Video production / reels</option><option>Ongoing marketing support</option>
+            <option value="Not decided">Help me choose</option><option>Essential — LKR 35,000/month · 2 videos + 5 posts + Meta campaign</option><option>Growth — LKR 50,000/month · 4 videos + 8 posts + advanced Meta campaigns</option><option>Digital marketing strategy</option><option>Meta Ads & performance marketing</option><option>Creative design & social content</option><option>Video production / reels</option><option>Ongoing marketing support</option>
           </select></div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Business / Brand Name</label>
@@ -739,20 +756,20 @@
         notes: ['Brand-matched dark monochrome aesthetic', 'Minimal clutter for instant role scanning']
       },
       {
-        id: 'prasad-grade05-new',
-        title: 'Grade 05 Scholarship Class Campaign',
-        client: 'Prasad Sir',
-        category: 'education',
-        categoryLabel: 'Education',
+        id: 'uva-coffee-product',
+        title: 'Uva Mountain Coffee — Product Showcase',
+        client: 'Uva Mountain Coffee',
+        category: 'brand',
+        categoryLabel: 'Product & Brand',
         market: 'Sri Lanka',
-        format: '4:5 Static Creative',
-        img: 'assets/prasad-grade05-creative.webp',
-        desc: 'Original Grade 05 creative supplied by the client, communicating concept learning, problem solving and paper practice with a classroom-led visual.',
-        notes: ['Education-focused creative', 'Clear headline and warm classroom imagery']
+        format: 'Static Product Creative',
+        img: 'assets/project-design-54.jpg',
+        desc: 'Coffee product creative with a focused composition, a warm palette and clear product presentation.',
+        notes: ['Brand-aligned product visual', 'Focused, minimal offer composition']
       }
     ];
 
-    const PROJECT_ITEMS = [{"title":"Coffee product showcase","client":"Uva Mountain Coffee","category":"Creative designs","img":"assets/project-design-54.jpg","desc":"Coffee & Product — original ad/post design.","market":"Sri Lanka","meta":[["Format","Coffee & Product"]]},{"title":"YANA BC three-hour event poster","client":"Flamingo","category":"Creative designs","img":"assets/project-design-65.jpg","desc":"Events — original ad/post design.","market":"Sri Lanka","meta":[["Format","Events"]]},{"title":"Take a break — coffee visual","client":"Uva Mountain Coffee","category":"Creative designs","img":"assets/project-design-57.jpg","desc":"Coffee & Product — original ad/post design.","market":"Sri Lanka","meta":[["Format","Coffee & Product"]]},{"title":"Breaking news dinner buffet","client":"House of Ceylon","category":"Creative designs","img":"assets/project-design-69.jpg","desc":"Food & Hospitality — original ad/post design.","market":"Melbourne, AU","meta":[["Format","Food & Hospitality"]]},{"title":"Event thank-you creative","client":"Flamingo","category":"Creative designs","img":"assets/project-design-73.jpg","desc":"Events — original ad/post design.","market":"Sri Lanka","meta":[["Format","Events"]]},{"title":"Dinner buffet promotion","client":"House of Ceylon","category":"Creative designs","img":"assets/project-design-55.jpg","desc":"Food & Hospitality — original ad/post design.","market":"Melbourne, AU","meta":[["Format","Food & Hospitality"]]},{"title":"Event ticket promotion","client":"Flamingo","category":"Client project work","img":"assets/project-client-13.jpg","desc":"Organic content, branding or campaign asset from the client project archive.","market":"Sri Lanka","meta":[["Format","Portfolio image"]]},{"title":"Buffet launch post","client":"House of Ceylon","category":"Client project work","img":"assets/project-hoc-2.jpg","desc":"Organic restaurant content from the project PDF.","market":"Melbourne, AU","meta":[["Format","Organic post"]]},{"title":"Fried rice delivery post","client":"House of Ceylon","category":"Client project work","img":"assets/project-hoc-6.jpg","desc":"Organic restaurant content from the project PDF.","market":"Melbourne, AU","meta":[["Format","Organic post"]]}];
+    const PROJECT_ITEMS = [{"title":"YANA BC three-hour event poster","client":"Flamingo","category":"Creative designs","img":"assets/project-design-65.jpg","desc":"Events — original ad/post design.","market":"Sri Lanka","meta":[["Format","Events"]]},{"title":"Take a break — coffee visual","client":"Uva Mountain Coffee","category":"Creative designs","img":"assets/project-design-57.jpg","desc":"Coffee & Product — original ad/post design.","market":"Sri Lanka","meta":[["Format","Coffee & Product"]]},{"title":"Breaking news dinner buffet","client":"House of Ceylon","category":"Creative designs","img":"assets/project-design-69.jpg","desc":"Food & Hospitality — original ad/post design.","market":"Melbourne, AU","meta":[["Format","Food & Hospitality"]]},{"title":"Dinner buffet promotion","client":"House of Ceylon","category":"Creative designs","img":"assets/project-design-55.jpg","desc":"Food & Hospitality — original ad/post design.","market":"Melbourne, AU","meta":[["Format","Food & Hospitality"]]},{"title":"Event ticket promotion","client":"Flamingo","category":"Client project work","img":"assets/project-client-13.jpg","desc":"Organic content, branding or campaign asset from the client project archive.","market":"Sri Lanka","meta":[["Format","Portfolio image"]]},{"title":"Fried rice delivery post","client":"House of Ceylon","category":"Client project work","img":"assets/project-hoc-6.jpg","desc":"Organic restaurant content from the project PDF.","market":"Melbourne, AU","meta":[["Format","Organic post"]]}];
     const MASS_ITEMS = [{"title": "Farmer story — carrot seed", "client": "MASS Agriculture", "category": "Video concept", "img": "assets/mass-carrot-farmer-concept.webp", "desc": "Cinematic concept still for a farmer-led product story. The supplied image is a mock video preview, not a playable reel or evidence of campaign results.", "market": "Sri Lanka", "meta": [["Format", "Concept still · 9:16 preview"]]}, {"title": "LAVA F1 — presenter explainer", "client": "MASS Agriculture", "category": "Video concept", "img": "assets/mass-lava-presenter-concept.webp", "desc": "Presenter-led seed product explainer concept. The supplied image is a mock video preview, not a playable reel or evidence of campaign results.", "market": "Sri Lanka", "meta": [["Format", "Concept still · 9:16 preview"]]}];
     const TUTOR_ITEMS = [{"title": "Grade Guarantee", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-1.jpg", "desc": "Results-led accountability: the headline leads with the target grade guarantee; the offer is extra tutoring hours if the target is missed.", "market": "East London, UK", "meta": [["Format", "Static creative"]]}, {"title": "Personalised Learning", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-2.jpg", "desc": "Gap-focused approach: tutoring is personalised around learning gaps and backed by the grade guarantee.", "market": "East London, UK", "meta": [["Format", "Static creative"]]}, {"title": "Parent Visibility", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-3.jpg", "desc": "Progress-led approach: parent updates make the learning journey visible.", "market": "East London, UK", "meta": [["Format", "Static creative"]]}, {"title": "Grade Guarantee — Video 01", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-4.jpg", "desc": "Accountability-led video concept explaining the learning approach and the guarantee. Not a finished video or a performance result.", "market": "East London, UK", "meta": [["Format", "Video storyboard"]]}, {"title": "Personalised Learning — Video 02", "client": "Tutorbase", "category": "Creative concept", "img": "assets/tutorbase-5.jpg", "desc": "Gap-focused video concept addressing different student needs. Not a finished video or a performance result.", "market": "East London, UK", "meta": [["Format", "Video storyboard"]]}];
     // Meta Ads Manager results from supplied campaign screenshots
@@ -816,7 +833,7 @@
         "duration": "0:29 full video",
         "clipLabel": "0:29 full",
         "market": "Sri Lanka",
-        "poster": "assets/noir-interiors-poster.jpg",
+        "poster": "assets/noir-interiors-selected.jpg",
         "video": "assets/noir-interiors.mp4",
         "desc": "A cinematic tour of Noir’s dining spaces, warm lighting and intimate interiors, ending with the brand’s invitation to enjoy the moment.",
         "notes": [
@@ -832,7 +849,7 @@
         "duration": "1:45 full video",
         "clipLabel": "1:45 full",
         "market": "Sri Lanka",
-        "poster": "assets/noir-chef-interview-poster.jpg",
+        "poster": "assets/noir-chef-selected.jpg",
         "video": "assets/noir-chef-interview.mp4",
         "desc": "A behind-the-scenes interview intercut with kitchen preparation and food visuals, presenting the people and story behind Noir.",
         "notes": [
@@ -848,7 +865,7 @@
         "duration": "1:11 full video",
         "clipLabel": "1:11 full",
         "market": "Sri Lanka",
-        "poster": "assets/noir-presenter-tour-poster.jpg",
+        "poster": "assets/noir-presenter-selected.jpg",
         "video": "assets/noir-presenter-tour.mp4",
         "desc": "A presenter-led restaurant experience highlighting Noir’s spaces, menu and dining atmosphere through a series of lifestyle and food shots.",
         "notes": [
@@ -977,17 +994,17 @@
     }
 
 
-    function renderVideos() {
-      const grid = document.getElementById('videosGrid');
-      grid.innerHTML = VIDEO_SAMPLES.map((v, idx) => `
+    function renderVideos(gridId, samples) {
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = samples.map((v, idx) => `
         <button type="button" data-v-idx="${idx}" class="video-card text-left group bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden card-hover flex flex-col">
           <div class="relative aspect-[9/12] w-full bg-black overflow-hidden">
             <img src="${v.poster}" alt="${v.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent"></div>
-            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+            <div class="absolute top-3 left-3 flex items-center gap-1.5 ${gridId === 'noirGrid' ? 'hidden' : ''}">
               <span class="px-2.5 py-1 rounded-full bg-slate-950/80 border border-white/15 text-[10px] font-bold text-white backdrop-blur-sm">${v.format}</span>
             </div>
-            <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-semibold text-slate-200">
+            <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-black/70 text-[10px] font-semibold text-slate-200 ${gridId === 'noirGrid' ? 'hidden' : ''}">
               ${v.market}
             </div>
             <div class="absolute inset-0 flex items-center justify-center">
@@ -1005,7 +1022,7 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#e4edb9] mb-1">${v.client}</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#e4edb9] mb-1 ${gridId === 'noirGrid' ? 'hidden' : ''}">${v.client}</div>
               <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${v.title}</h3>
             </div>
             <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-400">
@@ -1019,7 +1036,7 @@
       grid.querySelectorAll('.video-card').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.vIdx);
-          openLightbox(VIDEO_SAMPLES.map(v => ({
+          openLightbox(samples.map(v => ({
             type: 'video',
             img: v.poster,
             video: v.video,
@@ -1243,7 +1260,9 @@
     renderGallery('massGrid',MASS_ITEMS);
     // Init
     renderPortfolio();
-    renderVideos();
+    const noirFeaturedIds = new Set(["vid-noir-interiors","vid-noir-chef-story","vid-noir-presenter"]);
+    renderVideos("noirGrid",VIDEO_SAMPLES.filter(v=>noirFeaturedIds.has(v.id)));
+    renderVideos("videosGrid",VIDEO_SAMPLES.filter(v=>!noirFeaturedIds.has(v.id)));
     renderResults();
   </script>
 </body>
